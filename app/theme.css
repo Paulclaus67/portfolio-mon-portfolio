@@ -1,160 +1,32 @@
-/**
- * Configuration des variables CSS et thème - Premium Edition
- */
-
 :root {
-  color-scheme: light;
-  /* Couleurs Primaires & Accents Rich */
-  --color-cyan-primary: #22d3ee;
-  --color-cyan-glow: #67e8f9;
-  --color-purple-primary: #a855f7;
-  --color-purple-glow: #d8b4fe;
-  --color-sky-accent: #38bdf8;
-  --color-emerald-accent: #34d399;
-  
-  /* Gradients */
-  --gradient-primary: linear-gradient(135deg, #22d3ee 0%, #a855f7 100%);
-  --gradient-dark: linear-gradient(to bottom right, #0a0a0a, #111827);
-  --gradient-glass: linear-gradient(145deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%);
-  
-  /* Backgrounds - Light default */
-  --color-bg-dark: #f8fafc;
-  --color-bg-secondary: rgba(255, 255, 255, 0.78);
-  --color-bg-tertiary: rgba(15, 23, 42, 0.08);
-  --color-bg-card: rgba(255, 255, 255, 0.72);
-  --color-bg-card-hover: rgba(255, 255, 255, 0.88);
-  --color-bg-chip: rgba(241, 245, 249, 0.88);
-  
-  /* Text - Light default */
-  --color-text-primary: #0f172a;
-  --color-text-secondary: #334155;
-  --color-text-muted: #64748b;
-  --color-chip-text: #0f172a;
-
-  /* Button sheen (CTA) */
-  --btn-sheen-mid: rgba(15, 23, 42, 0.18);
-
-  /* Borders & Shadows */
-  --color-border-soft: rgba(15, 23, 42, 0.10);
-  --color-border-strong: rgba(15, 23, 42, 0.14);
-  --shadow-elevated: 0 18px 55px rgba(15, 23, 42, 0.10);
-  --shadow-elevated-strong: 0 28px 85px rgba(15, 23, 42, 0.14);
-  
-  /* Glassmorphism */
-  --glass-border: 1px solid rgba(15, 23, 42, 0.10);
-  --glass-shadow: 0 10px 40px rgba(15, 23, 42, 0.10);
-  --backdrop-blur: blur(16px);
-
-  /* Page background (light) */
-  --page-bg-image:
-    radial-gradient(1200px circle at 12% 28%, rgba(34, 211, 238, 0.14), transparent 55%),
-    radial-gradient(1000px circle at 88% 22%, rgba(168, 85, 247, 0.12), transparent 55%),
-    radial-gradient(900px circle at 65% 92%, rgba(52, 211, 153, 0.08), transparent 60%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.40) 0%, rgba(248, 250, 252, 0.92) 100%);
-  --page-vignette:
-    radial-gradient(1400px circle at 50% 15%, rgba(15, 23, 42, 0.06), transparent 62%),
-    radial-gradient(1200px circle at 50% 100%, rgba(15, 23, 42, 0.08), transparent 60%);
-  --page-noise-opacity: 0.035;
-  --page-noise-blend: multiply;
-  
-  /* Spacing */
-  --space-xs: 0.25rem;
-  --space-sm: 0.5rem;
-  --space-md: 1rem;
-  --space-lg: 1.5rem;
-  --space-xl: 2rem;
-  --space-2xl: 3rem;
-  --space-4xl: 5rem;
-  
-  /* Radius */
-  --radius-sm: 0.5rem;
-  --radius-md: 0.75rem;
-  --radius-lg: 1rem;
-  --radius-full: 9999px;
-  
-  /* Transitions */
-  --transition-fast: 200ms cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-smooth: 400ms cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-bounce: 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
-  --duration-normal: 200ms;
-  --easing-ease-out: cubic-bezier(0, 0, 0.2, 1);
-  
-  /* Shadows */
-  --shadow-glow: 0 0 20px rgba(34, 211, 238, 0.15);
-  --shadow-glow-hover: 0 0 30px rgba(34, 211, 238, 0.25);
-  
-  /* Z-index */
-  --z-negative: -1;
-  --z-normal: 1;
-  --z-sticky: 100;
-  --z-tooltip: 1000;
-
-  /* Scrollbars (light) */
-  --scrollbar-track: rgba(15, 23, 42, 0.08);
-  --scrollbar-thumb: rgba(15, 23, 42, 0.22);
-  --scrollbar-thumb-hover: rgba(15, 23, 42, 0.32);
-}
-
-html[data-theme="dark"] {
   color-scheme: dark;
-
-  /* Backgrounds - Dark */
-  --color-bg-dark: #030712;
-  --color-bg-secondary: rgba(2, 6, 23, 0.7);
-  --color-bg-tertiary: rgba(148, 163, 184, 0.12);
-  --color-bg-card: rgba(30, 41, 59, 0.5);
-  --color-bg-card-hover: rgba(30, 41, 59, 0.8);
-  --color-bg-chip: rgba(15, 23, 42, 0.55);
-
-  /* Text - Dark */
-  --color-text-primary: #f8fafc;
-  --color-text-secondary: #94a3b8;
-  --color-text-muted: #64748b;
-  --color-chip-text: #e2e8f0;
-
-  /* Button sheen (CTA) */
-  --btn-sheen-mid: rgba(255, 255, 255, 0.35);
-
-  /* Borders & Shadows */
-  --color-border-soft: rgba(148, 163, 184, 0.14);
-  --color-border-strong: rgba(148, 163, 184, 0.18);
-  --shadow-elevated: 0 18px 50px rgba(0, 0, 0, 0.45);
-  --shadow-elevated-strong: 0 28px 85px rgba(0, 0, 0, 0.62);
-
-  /* Glassmorphism */
-  --glass-border: 1px solid rgba(255, 255, 255, 0.08);
-  --glass-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-
-  /* Scrollbars (dark) */
-  --scrollbar-track: rgba(15, 23, 42, 0.55);
-  --scrollbar-thumb: rgba(34, 211, 238, 0.22);
-  --scrollbar-thumb-hover: rgba(34, 211, 238, 0.38);
-
-  /* Page background (dark) */
-  --page-bg-image:
-    radial-gradient(1100px circle at 18% 30%, rgba(34, 211, 238, 0.16), transparent 58%),
-    radial-gradient(1000px circle at 82% 20%, rgba(168, 85, 247, 0.14), transparent 58%),
-    radial-gradient(900px circle at 70% 86%, rgba(236, 72, 153, 0.10), transparent 62%),
-    radial-gradient(1200px circle at 45% 120%, rgba(2, 6, 23, 0.15), rgba(2, 6, 23, 0.92) 62%),
-    linear-gradient(180deg, rgba(2, 6, 23, 0.25) 0%, rgba(2, 6, 23, 0.65) 70%, rgba(2, 6, 23, 0.92) 100%);
-  --page-vignette:
-    radial-gradient(1600px circle at 50% 10%, rgba(0, 0, 0, 0.10), transparent 62%),
-    radial-gradient(1300px circle at 50% 100%, rgba(0, 0, 0, 0.24), transparent 60%);
-  --page-noise-opacity: 0.045;
-  --page-noise-blend: overlay;
+  --paper: #001d29;
+  --ink: #fff6df;
+  --muted: #d3e2e1;
+  --gold: #ffba40;
+  --rule: #356174;
+  --panel: #0a303f;
+  --sky: #001e2b;
+  --scene: url(/strasbourg/hero.webp);
 }
-
-/* Base styles override */
-body {
-  background-color: var(--color-bg-dark);
-  color: var(--color-text-primary);
-  background-image: var(--page-bg-image);
-  background-repeat: no-repeat;
-  background-attachment: scroll;
+:root[data-theme="light"] {
+  color-scheme: light;
+  --paper: #fcf6e8;
+  --ink: #07293b;
+  --muted: #284655;
+  --gold: #903e13;
+  --rule: #a4b2ac;
+  --panel: #f0e9d8;
+  --sky: #b7e7fa;
+  --scene: url(/strasbourg/jour.webp);
 }
-
-@media (min-width: 1024px) {
-  body {
-    background-attachment: fixed;
-  }
+@media (max-width: 500px), (orientation: portrait) {
+  :root { --scene: url(/strasbourg/mobile.webp); }
+  :root[data-theme="light"] { --scene: url(/strasbourg/jour-mobile.webp); }
 }
+:root[data-theme="light"] .stars,
+:root[data-theme="light"] .lit-windows,
+:root[data-theme="light"] .to-day,
+:root[data-theme="dark"] .to-night,
+:root[data-still="true"] .credits .stop,
+:root:not([data-still="true"]) .credits .play { display: none; }

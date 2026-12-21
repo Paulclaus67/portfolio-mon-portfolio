@@ -1,34 +1,28 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
-export const runtime = "edge";
-
-export const alt = "Portfolio de Paul Claus";
+export const runtime = "nodejs";
+export const alt = "Paul Claus, développeur .NET à Strasbourg";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OpenGraphImage() {
+export default async function OpenGraphImage() {
+  const [picture, typeface] = await Promise.all([
+    readFile(join(process.cwd(), "app/partage.jpg")),
+    readFile(join(process.cwd(), "app/Quais.otf")),
+  ]);
+
   return new ImageResponse(
-    (
-      <div
-        style={{
-          height: "100%",
-          width: "100%",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "center",
-          padding: 80,
-          background:
-            "linear-gradient(135deg, rgba(34,211,238,0.20) 0%, rgba(168,85,247,0.18) 45%, rgba(15,23,42,0.02) 100%)",
-          color: "#0f172a",
-          fontFamily: "ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial",
-        }}
-      >
-        <div style={{ fontSize: 68, fontWeight: 800, letterSpacing: -1 }}>Paul Claus</div>
-        <div style={{ marginTop: 18, fontSize: 34, fontWeight: 650, color: "#0369a1" }}>Consultant .NET</div>
-        <div style={{ marginTop: 22, fontSize: 28, color: "#334155" }}>C# - ASP.NET Core - applications web</div>
-        <div style={{ marginTop: 50, fontSize: 22, color: "#0f172a", opacity: 0.7 }}>paul-claus.fr</div>
-      </div>
-    ),
-    size
+    <div style={{
+      width: "100%", height: "100%", display: "flex", justifyContent: "center",
+      paddingTop: 140, color: "#fff6df", fontFamily: "Quais", fontSize: 102,
+      backgroundColor: "#001d29",
+      backgroundImage: "url(data:image/jpeg;base64," + picture.toString("base64") + ")",
+      backgroundSize: "cover", backgroundPosition: "center",
+    }}>
+      Paul Claus
+    </div>,
+    { ...size, fonts: [{ name: "Quais", data: typeface, weight: 400 }] }
   );
 }

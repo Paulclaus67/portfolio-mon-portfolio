@@ -47,6 +47,10 @@ export default function KonamiTrigger() {
     if (open) return undefined;
 
     const onKeyDown = (e) => {
+      if (document.querySelector("dialog[open]")) {
+        indexRef.current = 0;
+        return;
+      }
       const key = typeof e.key === "string" ? e.key : "";
       const normalized = key.length === 1 ? key.toLowerCase() : key;
 
@@ -69,7 +73,7 @@ export default function KonamiTrigger() {
     if (open) return undefined;
 
     // Mobile-only activation:
-    // 1) Touch the profile picture in the navbar (arms the trigger).
+    // 1) Touch the portrait in the career section (arms the trigger).
     // 2) Perform Konami as swipes + 2 taps (B,A).
     // Also supported: long-press the profile picture (~650ms) to open directly (mobile only).
     const armTimeoutMs = 8000;
@@ -183,6 +187,7 @@ export default function KonamiTrigger() {
     window.addEventListener("scroll", onScroll, { passive: true });
 
     return () => {
+      reset();
       window.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("pointerup", onPointerUp);
       window.removeEventListener("pointercancel", onPointerCancel);

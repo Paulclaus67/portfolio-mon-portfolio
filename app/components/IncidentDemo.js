@@ -1,0 +1,71 @@
+"use client";
+
+import { useState } from "react";
+import { RotateCcw } from "lucide-react";
+
+const deadlines = { Basse: "demain à 9 h", Normale: "17 h", Haute: "13 h", Critique: "10 h" };
+const initial = {
+  owner: "",
+  priority: "Normale",
+  status: "Ouvert",
+  history: ["Ticket créé à 9 h par le service logistique."],
+};
+
+export default function IncidentDemo({ detail }) {
+  const [ticket, setTicket] = useState(initial);
+  const { owner, priority, status, history } = ticket;
+  const done = status === "Résolu";
+
+  function change(fields, event) {
+    setTicket({ ...ticket, ...fields, history: [event, ...history] });
+  }
+
+  function progress() {
+    if (done) change({ status: "Ouvert" }, "Ticket rouvert.");
+    else if (status === "Ouvert") change({ status: "En cours" }, "Prise en charge par " + owner + ".");
+    else change({ status: "Résolu" }, "Export rétabli. Incident résolu par " + owner + ".");
+  }
+
+  return (
+    <div className="demo">
+      <p className="pixel-label">Démo locale · Ticket fictif</p>
+      <div className="ticket">
+        <p className="ticket-status" role="status">INC-042 <strong>{status}</strong></p>
+        <h3>Export du stock impossible</h3>
+        <p>L’équipe logistique obtient un fichier vide. Le transporteur arrive à 11 h.</p>
+        <div className="fields">
+          <label>Attribuer à
+            <select disabled={done} value={owner} onChange={({ target }) =>
+              change({ owner: target.value }, "Attribution à " + target.value + ".")}>
+              <option value="" disabled>Choisir une personne</option>
+              <option>Paul</option><option>Camille</option><option>Lou</option>
+            </select>
+          </label>
+          <label>Priorité
+            <select disabled={done} value={priority} onChange={({ target }) =>
+              change({ priority: target.value }, "Priorité " + target.value.toLowerCase() + ".")}>
+              {Object.keys(deadlines).map(p => <option key={p}>{p}</option>)}
+            </select>
+          </label>
+        </div>
+        <p aria-live="polite">Échéance simulée à partir de 9 h → <strong>{deadlines[priority]}</strong></p>
+        <div className="ticket-actions">
+          <button className="primary" disabled={!owner} onClick={progress}>
+            {done ? "Rouvrir" : status === "Ouvert" ? "Prendre en charge" : "Résoudre"}
+          </button>
+          <button className="reset" onClick={() => setTicket(initial)}><RotateCcw size={16}/> Recommencer</button>
+        </div>
+        <p className="latest" aria-live="polite">{!owner ? "Attribuez le ticket pour commencer." : history[0]}</p>
+      </div>
+      <details>
+        <summary>Historique du ticket ({history.length})</summary>
+        <ol>{history.map((item, index) => <li key={history.length - index}>{item}</li>)}</ol>
+      </details>
+      <details>
+        <summary>Comment fonctionne IncidentFlow ?</summary>
+        <p>{detail}</p>
+        <p>Cette simulation reproduit le parcours d’un ticket dans le navigateur. Les délais sont illustratifs et les modifications restent locales.</p>
+      </details>
+    </div>
+  );
+}

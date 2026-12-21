@@ -1,73 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { motion, useAnimationControls, useReducedMotion } from "framer-motion";
-import { Moon, RotateCcw, Sun, X } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import Modal from "./Modal";
+
+const labels = ["var", "let", "const", "if", "else", "for", "while", "function", "class", "async", "AI"];
+const arrows = { left: ["←", "Gauche"], up: ["↑", "Haut"], down: ["↓", "Bas"], right: ["→", "Droite"] };
 
 export default function KonamiGameOverlay({ onClose }) {
-  const reduceMotion = useReducedMotion();
-  const shakeControls = useAnimationControls();
-  const [currentTheme, setCurrentTheme] = useState(() => {
-    if (typeof document === "undefined") return "dark";
-    return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
-  });
-
   const pointerStartRef = useRef(null);
-  const lastShakeTickRef = useRef(0);
-
-  const tileMeta = useMemo(() => {
-    const mk = (label, cls) => ({ label, cls });
-    return {
-      2: mk(
-        "var",
-        "from-slate-200/90 to-white/70 border-slate-300/80 dark:from-slate-600/35 dark:to-slate-900/25 dark:border-slate-500/40"
-      ),
-      4: mk(
-        "let",
-        "from-sky-200/90 to-white/70 border-sky-300/80 dark:from-sky-600/35 dark:to-slate-900/25 dark:border-sky-500/40"
-      ),
-      8: mk(
-        "const",
-        "from-cyan-200/90 to-white/70 border-cyan-300/80 dark:from-cyan-600/35 dark:to-slate-900/25 dark:border-cyan-500/40"
-      ),
-      16: mk(
-        "if",
-        "from-emerald-200/90 to-white/70 border-emerald-300/80 dark:from-emerald-600/35 dark:to-slate-900/25 dark:border-emerald-500/40"
-      ),
-      32: mk(
-        "else",
-        "from-lime-200/85 to-white/70 border-lime-300/80 dark:from-lime-600/30 dark:to-slate-900/25 dark:border-lime-500/40"
-      ),
-      64: mk(
-        "for",
-        "from-amber-200/85 to-white/70 border-amber-300/80 dark:from-amber-600/30 dark:to-slate-900/25 dark:border-amber-500/40"
-      ),
-      128: mk(
-        "while",
-        "from-orange-200/85 to-white/70 border-orange-300/80 dark:from-orange-600/30 dark:to-slate-900/25 dark:border-orange-500/40"
-      ),
-      256: mk(
-        "function",
-        "from-rose-200/85 to-white/70 border-rose-300/80 dark:from-rose-600/30 dark:to-slate-900/25 dark:border-rose-500/40"
-      ),
-      512: mk(
-        "class",
-        "from-fuchsia-200/85 to-white/70 border-fuchsia-300/80 dark:from-fuchsia-600/30 dark:to-slate-900/25 dark:border-fuchsia-500/40"
-      ),
-      1024: mk(
-        "async",
-        "from-purple-200/85 to-white/70 border-purple-300/80 dark:from-purple-600/30 dark:to-slate-900/25 dark:border-purple-500/40"
-      ),
-      2048: mk(
-        "AI",
-        "from-cyan-200/90 to-purple-200/70 border-cyan-300/80 dark:from-cyan-400/35 dark:to-purple-500/25 dark:border-cyan-300/50"
-      ),
-      4096: mk(
-        "∞",
-        "from-white/90 to-slate-200/70 border-slate-300/80 dark:from-white/20 dark:to-slate-900/25 dark:border-white/30"
-      ),
-    };
-  }, []);
 
   const getValueAt = useCallback((tiles, id) => {
     if (!id) return 0;
@@ -123,7 +63,6 @@ export default function KonamiGameOverlay({ onClose }) {
       won: false,
       over: false,
       tick: 1,
-      shakeTick: 0,
       nextId: 1,
     };
     base = { ...base, ...spawnRandomTile(base) };
@@ -241,7 +180,7 @@ export default function KonamiGameOverlay({ onClose }) {
         const nextTick = prev.tick + 1;
         const moved = moveGrid(prev.grid, prev.tiles, dir, nextTick);
         if (!moved.moved) {
-          return { ...prev, tick: nextTick, shakeTick: prev.shakeTick + 1 };
+          return prev;
         }
 
         let next = {
@@ -268,52 +207,6 @@ export default function KonamiGameOverlay({ onClose }) {
   );
 
   useEffect(() => {
-    if (reduceMotion) return;
-    if (game.shakeTick === lastShakeTickRef.current) return;
-    lastShakeTickRef.current = game.shakeTick;
-
-    shakeControls.start({
-      x: [0, -10, 10, -7, 7, -4, 4, 0],
-      transition: { duration: 0.32, ease: "easeInOut" },
-    });
-  }, [game.shakeTick, reduceMotion, shakeControls]);
-
-  useEffect(() => {
-    const root = document.documentElement;
-    const update = () => setCurrentTheme(root.dataset.theme === "dark" ? "dark" : "light");
-    update();
-
-    const observer = new MutationObserver(update);
-    observer.observe(root, { attributes: true, attributeFilter: ["data-theme", "class"] });
-    return () => observer.disconnect();
-  }, []);
-
-  const toggleTheme = useCallback(() => {
-    const root = document.documentElement;
-    const next = root.dataset.theme === "dark" ? "light" : "dark";
-
-    const prefersReducedMotion =
-      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (!prefersReducedMotion) {
-      root.classList.add("theme-transition");
-      window.setTimeout(() => root.classList.remove("theme-transition"), 340);
-    }
-
-    root.dataset.theme = next;
-    root.dataset.themeReady = "true";
-    root.classList.toggle("dark", next === "dark");
-
-    try {
-      window.localStorage.setItem("theme", next);
-    } catch {
-      // ignore
-    }
-
-    setCurrentTheme(next);
-  }, []);
-
-  useEffect(() => {
     try {
       window.localStorage.setItem("konami2048_best", String(game.best ?? 0));
     } catch {
@@ -323,6 +216,7 @@ export default function KonamiGameOverlay({ onClose }) {
 
   useEffect(() => {
     const handler = (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
       const key = e.key;
       const lower = typeof key === "string" ? key.toLowerCase() : "";
       const dir =
@@ -347,18 +241,14 @@ export default function KonamiGameOverlay({ onClose }) {
         resetGame();
         return;
       }
-
-      if (key === "Escape") {
-        e.preventDefault();
-        onClose?.();
-      }
     };
 
     window.addEventListener("keydown", handler, { passive: false });
     return () => window.removeEventListener("keydown", handler);
-  }, [applyMove, onClose, resetGame]);
+  }, [applyMove, resetGame]);
 
   const handlePointerDown = (e) => {
+    e.currentTarget.setPointerCapture(e.pointerId);
     pointerStartRef.current = { x: e.clientX, y: e.clientY };
   };
 
@@ -375,257 +265,33 @@ export default function KonamiGameOverlay({ onClose }) {
   };
 
   return (
-    <motion.div
-      className="fixed inset-0 z-[60] text-slate-900 dark:text-white"
-      initial={reduceMotion ? { opacity: 1 } : { opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={reduceMotion ? { opacity: 1 } : { opacity: 0 }}
-    >
-      <div className="absolute inset-0 bg-slate-50 dark:bg-slate-950" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(34,211,238,0.14),transparent_45%),radial-gradient(circle_at_80%_15%,rgba(168,85,247,0.14),transparent_46%),radial-gradient(circle_at_60%_85%,rgba(236,72,153,0.10),transparent_48%)]" />
-      <div className="absolute inset-0 bg-gradient-to-b from-white/0 via-white/0 to-slate-900/10 dark:to-black/35" />
-
-      <div className="relative mx-auto flex h-full w-full max-w-6xl flex-col px-4 py-4 sm:py-6 overflow-y-auto overscroll-contain">
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
-          <div className="min-w-0">
-            <div className="inline-flex items-center gap-2 flex-wrap">
-              <span className="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-[11px] font-semibold tracking-wide text-cyan-800 dark:text-cyan-200">
-                Konami
-              </span>
-              <span className="rounded-full border border-slate-200/70 bg-white/70 px-3 py-1 text-[11px] font-semibold tracking-wide text-slate-800 shadow-sm shadow-slate-900/5 dark:border-slate-700 dark:bg-slate-900/40 dark:text-slate-200 dark:shadow-none">
-                2048 Dev
-              </span>
-            </div>
-            <h1 className="mt-2 text-xl sm:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-700 via-sky-600 to-purple-700 dark:from-cyan-300 dark:via-sky-200 dark:to-purple-300">
-              Merge ta stack
-            </h1>
-            <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-              Flèches ou <span className="font-mono">ZQSD</span> · <span className="font-mono">R</span> reset ·{" "}
-              <span className="font-mono">Esc</span> fermer
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-start gap-2 lg:justify-end">
-            <div className="rounded-2xl border border-slate-200/70 bg-white/70 px-3 py-2 shadow-sm shadow-slate-900/10 dark:border-slate-700/70 dark:bg-slate-900/35 dark:shadow-[0_18px_60px_rgba(0,0,0,0.40)]">
-              <div className="flex items-center gap-3">
-                <div>
-                  <div className="text-[10px] uppercase tracking-wider text-slate-600 dark:text-slate-400">
-                    Score
-                  </div>
-                  <div className="font-mono text-lg sm:text-xl text-slate-900 dark:text-slate-100">{game.score}</div>
-                </div>
-                <div className="h-8 w-px bg-slate-200/70 dark:bg-slate-700/70" />
-                <div>
-                  <div className="text-[10px] uppercase tracking-wider text-slate-600 dark:text-slate-400">
-                    Best
-                  </div>
-                  <div className="font-mono text-lg sm:text-xl text-slate-900 dark:text-slate-100">{game.best ?? 0}</div>
-                </div>
-              </div>
-            </div>
-
-            <button
-              onClick={toggleTheme}
-              className="rounded-2xl border border-slate-200/70 bg-white/70 p-3 text-slate-700 shadow-sm shadow-slate-900/10 hover:border-cyan-500/40 hover:text-slate-900 dark:border-slate-700/70 dark:bg-slate-900/35 dark:text-slate-300 dark:shadow-[0_18px_60px_rgba(0,0,0,0.40)] dark:hover:text-white"
-              aria-label="Changer le thème"
-              title="Changer le thème"
-            >
-              {currentTheme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
-            </button>
-            <button
-              onClick={() => resetGame()}
-              className="inline-flex items-center gap-2 rounded-2xl border border-slate-200/70 bg-white/70 p-3 text-slate-900 shadow-sm shadow-slate-900/10 hover:border-cyan-500/40 dark:border-slate-700/70 dark:bg-slate-900/35 dark:text-slate-200 dark:shadow-[0_18px_60px_rgba(0,0,0,0.40)] dark:hover:text-white sm:px-4 sm:py-3"
-              aria-label="Rejouer"
-              title="Rejouer"
-            >
-              <RotateCcw size={16} />
-              <span className="hidden sm:inline text-sm font-semibold">Rejouer</span>
-            </button>
-            <button
-              onClick={() => onClose?.()}
-              className="rounded-2xl border border-slate-200/70 bg-white/70 p-3 text-slate-700 shadow-sm shadow-slate-900/10 hover:border-rose-500/40 hover:text-slate-900 dark:border-slate-700/70 dark:bg-slate-900/35 dark:text-slate-300 dark:shadow-[0_18px_60px_rgba(0,0,0,0.40)] dark:hover:text-white"
-              aria-label="Fermer le mini-jeu"
-            >
-              <X size={16} />
-            </button>
-          </div>
-        </div>
-
-        <div className="mt-4 grid flex-1 grid-cols-1 gap-4 sm:mt-6 sm:gap-6 lg:grid-cols-[1fr_360px]">
-          <div className="flex items-start justify-center lg:items-center">
-            <motion.div
-              initial={reduceMotion ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.98 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 180, damping: 22 }}
-              className="relative w-[min(92vw,420px)] sm:w-[min(92vw,520px)] rounded-2xl border border-slate-200/70 bg-white/70 p-2 shadow-[0_32px_120px_rgba(15,23,42,0.12)] dark:border-slate-700/70 dark:bg-slate-900/30 dark:shadow-[0_32px_120px_rgba(0,0,0,0.55)] sm:rounded-3xl sm:p-3"
-            >
-              <motion.div
-                className="relative select-none rounded-2xl bg-white/65 p-3 dark:bg-slate-950/35"
-                style={{ touchAction: "none" }}
-                onPointerDown={handlePointerDown}
-                onPointerUp={handlePointerUp}
-                animate={shakeControls}
-              >
-                <div className={["relative", game.over ? "blur-sm opacity-80" : ""].join(" ")}>
-                  <div className="grid grid-cols-4 gap-2">
-                    {Array.from({ length: 16 }).map((_, i) => (
-                      <div
-                        key={`bg-${i}`}
-                        className="aspect-square rounded-xl border border-slate-200/70 bg-white/60 dark:border-slate-800/60 dark:bg-slate-950/30"
-                      />
-                    ))}
-                  </div>
-
-                  <div className="pointer-events-none absolute inset-0 grid grid-cols-4 gap-2">
-                    {Array.from({ length: 16 }).map((_, i) => {
-                      const id = game.grid[i];
-                      if (!id) return <div key={`empty-${i}`} className="aspect-square" />;
-                      const tile = game.tiles[id];
-                      if (!tile) return <div key={`missing-${i}`} className="aspect-square" />;
-                      const meta = tileMeta[tile.value] ?? { label: tile.value, cls: "" };
-                      const isNew = tile.spawnTick === game.tick;
-                      const isMerged = tile.mergeTick === game.tick;
-
-                      return (
-                        <motion.div
-                          key={`tile-${id}`}
-                          initial={
-                            reduceMotion
-                              ? { opacity: 1, scale: 1 }
-                              : isNew
-                                ? { opacity: 0, scale: 0.6 }
-                                : { opacity: 1, scale: 1 }
-                          }
-                          animate={
-                            reduceMotion
-                              ? { opacity: 1, scale: 1 }
-                              : {
-                                  opacity: 1,
-                                  scale: isMerged ? [1, 1.12, 1] : 1,
-                                }
-                          }
-                          transition={
-                            reduceMotion
-                              ? { duration: 0 }
-                              : isMerged
-                                ? { type: "tween", duration: 0.18, ease: "easeOut", times: [0, 0.5, 1] }
-                                : { type: "spring", stiffness: 420, damping: 28 }
-                          }
-                          className={[
-                            "aspect-square rounded-xl border bg-gradient-to-br shadow-sm shadow-slate-900/10 dark:shadow-none",
-                            meta.cls,
-                          ].join(" ")}
-                        >
-                          <div className="flex h-full w-full flex-col items-center justify-center">
-                            <div className="text-xs sm:text-sm font-mono font-semibold text-slate-900/90 dark:text-white/90">
-                              {meta.label}
-                            </div>
-                            <div className="text-[10px] sm:text-[11px] font-mono text-slate-700/80 dark:text-slate-300/80">
-                              {tile.value}
-                            </div>
-                          </div>
-                        </motion.div>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {game.over ? (
-                  <div className="absolute inset-0 grid place-items-center">
-                    <div className="rounded-2xl border border-slate-200/70 bg-white/80 p-6 text-center shadow-[0_20px_80px_rgba(15,23,42,0.20)] backdrop-blur dark:border-slate-700/70 dark:bg-slate-950/60 dark:shadow-[0_20px_80px_rgba(0,0,0,0.65)]">
-                      <div className="text-lg font-bold text-slate-900 dark:text-slate-100">Game Over</div>
-                      <div className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-                        Score: <span className="font-mono text-slate-900 dark:text-slate-200">{game.score}</span>
-                      </div>
-                      <button
-                        onClick={resetGame}
-                        className="mt-4 w-full rounded-xl border border-slate-200/70 bg-white/70 py-3 text-sm font-semibold text-slate-900 hover:border-cyan-500/40 dark:border-slate-700/70 dark:bg-slate-900/25 dark:text-slate-200"
-                      >
-                        Rejouer
-                      </button>
-                    </div>
-                  </div>
-                ) : null}
-              </motion.div>
-            </motion.div>
-          </div>
-
-          <div className="flex flex-col gap-3 sm:gap-4">
-            {/* Mobile-first controls: big targets + short hint */}
-            <div className="rounded-2xl border border-slate-200/70 bg-white/70 p-3 sm:p-4 shadow-sm shadow-slate-900/5 dark:border-slate-700/70 dark:bg-slate-900/25 dark:shadow-none">
-              <div className="flex items-center justify-between gap-3">
-                <div className="text-sm font-semibold text-slate-900 dark:text-slate-100">Contrôles</div>
-                <div className="text-xs text-slate-600 dark:text-slate-400 lg:hidden">Swipe ou boutons</div>
-              </div>
-              <div className="mt-2 grid grid-cols-3 gap-2">
-                <div />
-                <button
-                  onClick={() => applyMove("up")}
-                  className="rounded-xl border border-slate-200/70 bg-white/70 py-3 text-lg leading-none text-slate-800 hover:border-cyan-500/40 active:scale-[0.99] dark:border-slate-700/80 dark:bg-slate-950/30 dark:text-slate-200 lg:py-3 lg:text-sm"
-                >
-                  ↑
-                </button>
-                <div />
-                <button
-                  onClick={() => applyMove("left")}
-                  className="rounded-xl border border-slate-200/70 bg-white/70 py-3 text-lg leading-none text-slate-800 hover:border-cyan-500/40 active:scale-[0.99] dark:border-slate-700/80 dark:bg-slate-950/30 dark:text-slate-200 lg:py-3 lg:text-sm"
-                >
-                  ←
-                </button>
-                <button
-                  onClick={() => applyMove("down")}
-                  className="rounded-xl border border-slate-200/70 bg-white/70 py-3 text-lg leading-none text-slate-800 hover:border-cyan-500/40 active:scale-[0.99] dark:border-slate-700/80 dark:bg-slate-950/30 dark:text-slate-200 lg:py-3 lg:text-sm"
-                >
-                  ↓
-                </button>
-                <button
-                  onClick={() => applyMove("right")}
-                  className="rounded-xl border border-slate-200/70 bg-white/70 py-3 text-lg leading-none text-slate-800 hover:border-cyan-500/40 active:scale-[0.99] dark:border-slate-700/80 dark:bg-slate-950/30 dark:text-slate-200 lg:py-3 lg:text-sm"
-                >
-                  →
-                </button>
-              </div>
-              <div className="mt-4 text-xs text-slate-600 dark:text-slate-400 hidden lg:block">
-                Astuce: fusionne 2 tuiles identiques pour monter (var → let → const → … → AI).
-              </div>
-            </div>
-
-            {/* Mobile: collapsible legend to keep the screen focused on the board */}
-            <details className="rounded-2xl border border-slate-200/70 bg-white/70 p-3 sm:p-4 shadow-sm shadow-slate-900/5 dark:border-slate-700/70 dark:bg-slate-900/25 dark:shadow-none lg:hidden">
-              <summary className="cursor-pointer select-none text-sm font-semibold text-slate-900 dark:text-slate-100">
-                Légende
-              </summary>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {[2, 4, 8, 16, 32, 64, 128, 256].map((v) => (
-                  <span
-                    key={v}
-                    className="inline-flex items-center gap-2 rounded-full border border-slate-200/70 bg-white/70 px-3 py-1 text-xs text-slate-800 shadow-sm shadow-slate-900/5 dark:border-slate-700/70 dark:bg-slate-950/25 dark:text-slate-200 dark:shadow-none"
-                  >
-                    <span className="font-mono">{tileMeta[v]?.label ?? v}</span>
-                    <span className="font-mono text-slate-600 dark:text-slate-400">{v}</span>
-                  </span>
-                ))}
-              </div>
-            </details>
-
-            {/* Desktop: always-visible legend */}
-            <div className="hidden lg:block rounded-2xl border border-slate-200/70 bg-white/70 p-4 shadow-sm shadow-slate-900/5 dark:border-slate-700/70 dark:bg-slate-900/25 dark:shadow-none">
-              <div className="text-sm font-semibold text-slate-900 dark:text-slate-100">Légende</div>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {[2, 4, 8, 16, 32, 64, 128, 256].map((v) => (
-                  <span
-                    key={v}
-                    className="inline-flex items-center gap-2 rounded-full border border-slate-200/70 bg-white/70 px-3 py-1 text-xs text-slate-800 shadow-sm shadow-slate-900/5 dark:border-slate-700/70 dark:bg-slate-950/25 dark:text-slate-200 dark:shadow-none"
-                  >
-                    <span className="font-mono">{tileMeta[v]?.label ?? v}</span>
-                    <span className="font-mono text-slate-600 dark:text-slate-400">{v}</span>
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
+    <Modal title="2048" className="game" onClose={onClose}>
+      <p>Fais glisser les tuiles ou utilise les flèches pour fusionner les nombres identiques.</p>
+      <div className="score" role="status">
+        <span>Score {game.score}</span>
+        <span>Record {game.best}</span>
       </div>
-    </motion.div>
+      <div className="board" onPointerDown={handlePointerDown} onPointerUp={handlePointerUp}
+        onPointerCancel={() => { pointerStartRef.current = null; }}>
+        {game.grid.map((id, i) => {
+          const value = getValueAt(game.tiles, id);
+          return (
+            <div className="tile" key={i} data-value={value}>
+              {value > 0 && <>
+                <strong>{value}</strong>
+                <span>{labels[Math.log2(value) - 1] ?? "∞"}</span>
+              </>}
+            </div>
+          );
+        })}
+      </div>
+      {(game.over || game.won) && <p role="status">{game.over ? "Partie terminée." : "2048 atteint !"}</p>}
+      <div className="directions">
+        {Object.entries(arrows).map(([dir, [symbol, label]]) => (
+          <button key={dir} aria-label={label} onClick={() => applyMove(dir)} disabled={game.over}>{symbol}</button>
+        ))}
+        <button className="line-link" onClick={resetGame}>Rejouer</button>
+      </div>
+    </Modal>
   );
 }

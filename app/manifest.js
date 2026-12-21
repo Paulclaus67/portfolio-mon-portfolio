@@ -1,19 +1,16 @@
+import { description } from "./data";
+
 export default function manifest() {
   return {
     name: "Portfolio Paul Claus",
-    short_name: "Portfolio",
-    description:
-      "Portfolio professionnel de Paul Claus, ingénieur informatique junior (web, réseau, IA générative).",
+    short_name: "Paul Claus",
+    description,
     start_url: "/",
     scope: "/",
     display: "standalone",
-    background_color: "#0b1220",
-    theme_color: "#06b6d4",
+    background_color: "#001d29",
+    theme_color: "#001d29",
     lang: "fr",
-    icons: [
-      { src: "/icon.svg", type: "image/svg+xml", sizes: "any" },
-      { src: "/favicon.ico", type: "image/x-icon", sizes: "any" },
-    ],
+    icons: [{ src: "/icon.svg", type: "image/svg+xml", sizes: "any" }],
   };
 }
-
