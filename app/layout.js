@@ -2,17 +2,18 @@ import localFont from "next/font/local";
 import "@fontsource-variable/outfit/index.css";
 import "@fontsource-variable/pixelify-sans/index.css";
 import "./globals.css";
+import "./examples.css";
 import StructuredData from "./components/StructuredData";
-import { title, description } from "./data";
+import { title, description, siteUrl } from "./data";
 
 const quais = localFont({ src: "./Quais.otf", variable: "--quais", display: "swap" });
 
 export const metadata = {
-  metadataBase: new URL("https://paul-claus.fr"),
+  metadataBase: new URL(siteUrl),
   title,
   description,
   applicationName: "Portfolio Paul Claus",
-  authors: [{ name: "Paul Claus", url: "https://paul-claus.fr" }],
+  authors: [{ name: "Paul Claus", url: siteUrl }],
   alternates: { canonical: "/" },
   openGraph: { title, description, url: "/", type: "website", locale: "fr_FR" },
   twitter: { card: "summary_large_image", title, description },

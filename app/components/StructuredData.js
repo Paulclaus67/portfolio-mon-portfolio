@@ -1,6 +1,5 @@
-import { title, description, email, github, linkedin } from "../data";
+import { title, description, email, github, linkedin, siteUrl } from "../data";
 
-const SITE_URL = "https://paul-claus.fr";
 const PERSON_NAME = "Paul Claus";
 
 export default function StructuredData() {
@@ -9,10 +8,10 @@ export default function StructuredData() {
     "@graph": [
       {
         "@type": "Person",
-        "@id": `${SITE_URL}/#paul-claus`,
+        "@id": `${siteUrl}/#paul-claus`,
         name: PERSON_NAME,
-        url: `${SITE_URL}/`,
-        image: `${SITE_URL}/Paul_PDP_New.jpg`,
+        url: `${siteUrl}/`,
+        image: `${siteUrl}/Paul_PDP_New.jpg`,
         jobTitle: "Consultant .NET et développeur C#",
         worksFor: {
           "@type": "Organization",
@@ -24,22 +23,22 @@ export default function StructuredData() {
       },
       {
         "@type": "WebSite",
-        "@id": `${SITE_URL}/#website`,
-        url: `${SITE_URL}/`,
+        "@id": `${siteUrl}/#website`,
+        url: `${siteUrl}/`,
         name: "Portfolio Paul Claus",
         description: description,
         inLanguage: "fr-FR",
-        publisher: { "@id": `${SITE_URL}/#paul-claus` },
+        publisher: { "@id": `${siteUrl}/#paul-claus` },
       },
       {
         "@type": "WebPage",
-        "@id": `${SITE_URL}/#webpage`,
-        url: `${SITE_URL}/`,
+        "@id": `${siteUrl}/#webpage`,
+        url: `${siteUrl}/`,
         name: title,
         description: description,
         inLanguage: "fr-FR",
-        isPartOf: { "@id": `${SITE_URL}/#website` },
-        about: { "@id": `${SITE_URL}/#paul-claus` },
+        isPartOf: { "@id": `${siteUrl}/#website` },
+        about: { "@id": `${siteUrl}/#paul-claus` },
       },
     ],
   };

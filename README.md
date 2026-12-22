@@ -1,6 +1,6 @@
 # Paul Claus · Portfolio
 
-[Portfolio](https://paul-claus.fr/) · [Aperçu Vercel](https://portfolio-mon-portfolio.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/paul-claus/) · [GitHub](https://github.com/Paulclaus67)
+[Portfolio](https://portfolio-mon-portfolio.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/paul-claus/) · [GitHub](https://github.com/Paulclaus67)
 
 Portfolio de Paul Claus, consultant .NET chez Actimage à Strasbourg. Le site utilise Next.js 16 et React 19. Les illustrations en pixel art accompagnent le parcours, les projets et les coordonnées.
 
@@ -11,14 +11,16 @@ npm ci
 npm run dev
 ```
 
-Ouvrir [localhost:3000](http://localhost:3000). Aucune clé d’API n’est nécessaire.
+Ouvrir [localhost:3000](http://localhost:3000). Aucune clé d’API n’est nécessaire. Le domaine Vercel sert par défaut pour les liens de partage et le référencement. Pour changer de domaine, définir `NEXT_PUBLIC_SITE_URL` avec son URL publique avant de compiler.
 
 ## Contenu
 
 - `app/data.js` regroupe les expériences, projets, compétences et coordonnées.
 - `app/components/sections/` contient les sections de la page. Le CV se trouve dans `public/Paul_Claus_CV.pdf`.
 - `app/components/IncidentDemo.js` simule le traitement d’un ticket fictif. La démonstration tourne dans le navigateur et se réinitialise à la fermeture.
-- `public/strasbourg/` contient les décors WebP. Les images du bureau illustrent les projets. L’aperçu pour les réseaux sociaux utilise une copie JPEG du panorama dans `app/partage.jpg`.
+- `app/components/MissionExample.js` présente les missions à l’aide de schémas simplifiés et d’exemples fictifs sans données internes.
+- `app/components/WorkoutExample.js` calcule le volume de cinq séances fictives pour illustrer le suivi de progression dans FitForge.
+- `public/strasbourg/` contient les décors WebP. Les captures originales de FitForge et de la Maison de Servance se trouvent dans `public/captures/`. Les classes `.screen-fitforge` et `.screen-servance` les positionnent sur les écrans du bureau illustré. Les fiches les affichent aussi sans perspective. L’aperçu pour les réseaux sociaux utilise une copie JPEG du panorama dans `app/partage.jpg`.
 - `app/Quais.otf` contient uniquement les caractères utilisés par le nom et les titres actuels. Outfit et Pixelify Sans sont distribuées localement via Fontsource.
 - `app/theme.css` définit les deux palettes et les panoramas pour chaque orientation. La nuit est la valeur initiale. Les préférences de thème et d’animation sont mémorisées localement.
 - `app/animations.css` respecte le réglage de réduction des animations de l’appareil.

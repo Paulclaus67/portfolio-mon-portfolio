@@ -63,8 +63,16 @@ export default function IncidentDemo({ detail }) {
       </details>
       <details>
         <summary>Comment fonctionne IncidentFlow ?</summary>
+        <p>Cette démo fonctionne dans le navigateur avec des délais fictifs. Elle n’envoie rien au serveur.</p>
+        <figure className="example">
+          <figcaption>Architecture du projet · Schéma simplifié</figcaption>
+          <ol className="steps">
+            <li><strong>Interface web</strong> · L’équipe attribue un ticket et choisit sa priorité.</li>
+            <li><strong>API REST en ASP.NET Core</strong> · Les services en C# appliquent les règles de gestion du ticket.</li>
+            <li><strong>Base SQL</strong> · Le ticket est lié aux utilisateurs, au service et au journal d’activité.</li>
+          </ol>
+        </figure>
         <p>{detail}</p>
-        <p>Cette simulation reproduit le parcours d’un ticket dans le navigateur. Les délais sont illustratifs et les modifications restent locales.</p>
       </details>
     </div>
   );

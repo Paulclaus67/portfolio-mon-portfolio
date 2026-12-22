@@ -79,18 +79,20 @@ nav a { min-height: 44px; gap: .15em; }
   display: grid; align-items: start; grid-template-columns: var(--date-width) 1fr auto;
   padding: clamp(.86rem,1.14vw,1.35rem) 0;
 }
-.career summary svg { color: var(--gold); width: 1em; margin: .25em 0 0 .5em; }
-.career details[open] svg { transform: rotate(45deg); }
+.disclosure { color: var(--gold); margin-left: .5em; font: 1.24em/1.3 var(--pixel); }
+.disclosure::before { content: "+"; }
+.career details[open] .disclosure::before { content: "−"; }
 summary:hover strong, details[open] summary strong, .project-index button:hover { color: var(--gold); }
 .job { line-height: 1.36; color: var(--muted); }
 .job strong { display: block; font-size: 1.32em; color: var(--ink); margin-bottom: .06em; }
 .career .date { margin-top: .25em; }
-.career details p { padding: 0 1em 1.1em var(--date-width); scroll-margin-top: 9rem; }
+.mission { padding: 0 .4em 1.1em var(--date-width); scroll-margin-top: 9rem; }
 .profile { margin-top: 1.75em; display: flex; align-items: flex-start; gap: 1.15em; }
 .profile button { flex-shrink: 0; margin-top: .2em; user-select: none; -webkit-touch-callout: none; }
 .profile img { object-fit: cover; filter: grayscale(1); }
 .profile p { max-width: 50ch; }
 .profile .line-link { margin-top: .28em; }
+@media (max-width: 375px) { .profile .line-link { font-size: .92rem; } }
 .quay {
   position: relative; width: 111%; justify-self: start;
   mask-image: linear-gradient(90deg, transparent, black 17%), linear-gradient(transparent, black 12%, black 88%, transparent);
@@ -107,8 +109,24 @@ summary:hover strong, details[open] summary strong, .project-index button:hover 
 }
 .desk { position: relative; container-type: inline-size; }
 .desk:hover { outline: 2px solid var(--gold); outline-offset: 4px; }
-.desk img { width: 100%; }
-.desk span { position: absolute; left: 38%; top: 36.1%; font-size: 3.25cqw; font-weight: 660; color: #292529; transform: rotate(1.5deg); }
+.desk-scene { display: block; position: relative; aspect-ratio: 1100 / 688; }
+.desk-scene > img:first-child { width: 100%; }
+.desk-title { position: absolute; left: 38%; top: 36.1%; font-size: 3.25cqw; font-weight: 660; color: #292529; transform: rotate(1.5deg); }
+/* The four corners of each display are measured on the 1100 × 688 illustration.
+   The perspective distance scales with the artwork, including on mobile. */
+.desk-screen { position: absolute; transform-origin: top left; pointer-events: none; }
+/* Phone corners, clockwise from the top left: (749,375) (810,377) (795,511) (734,508). */
+.screen-fitforge {
+  left: 68.091%; top: 54.506%; width: 5.545%; height: 19.331%;
+  background: #03081b; object-fit: contain; border-radius: 9% / 5%;
+  transform: perspective(100cqw) matrix3d(.99258,.03254,.13384,0, -.11258,.99817,.01509,0, 0,0,1,0, 0,0,0,1);
+}
+/* Monitor corners: (318,235) (704,247) (721,460) (332,472). */
+.screen-servance {
+  left: 28.909%; top: 34.157%; width: 35%; height: 34.448%;
+  transform: perspective(100cqw) matrix3d(1.11485,.03466,-.3199,0, .05833,.98739,.05851,0, 0,0,1,0, 0,0,0,1);
+  filter: sepia(.12) brightness(.96);
+}
 .project-copy { font-size: 1.18em; }
 .project-copy h3 { font-size: clamp(2.55rem,4.35vw,4.5rem); line-height: 1.08; margin: .34em 0; font-weight: 640; letter-spacing: -.025em; }
 .stack { font: 500 .9em/1.5 var(--pixel); white-space: pre-wrap; margin: 1.2em 0; }
@@ -157,6 +175,64 @@ dialog::backdrop { background: #000f19d9; }
 .modal-bar h2 { font-size: 1.7rem; font-weight: 580; }
 .modal-bar .icon-btn { margin-right: -.55rem; }
 .case p, .secret p, .secret pre { margin-bottom: 1rem; }
+.modal-servance { width: min(94vw, clamp(41rem, 190svh - 34rem, 61rem)); }
+.site-preview { display: block; cursor: zoom-in; margin-bottom: .95rem; }
+.site-preview img { width: 100%; }
+.site-preview span { display: flex; align-items: center; gap: .4em; }
+.site-preview > span {
+  min-height: 44px; justify-content: space-between; color: var(--muted);
+  border-bottom: 1px solid var(--rule); font-size: .94rem;
+}
+.site-preview span span { color: var(--gold); }
+.site-preview:hover span span { text-decoration: underline; text-underline-offset: .23em; }
+.case-fitforge {
+  display: grid; align-items: center; grid-template-columns: 9rem minmax(0, 1fr);
+  grid-template-areas: "phone plot" "copy copy" "action action";
+  gap: 1rem 2rem;
+}
+.phone-preview { grid-area: phone; margin: 0; text-align: center; }
+.phone-preview figcaption { margin-top: .75rem; font: 1rem var(--pixel); color: var(--gold); }
+/* Keep the small supplied JPEG at its original 89 × 160 resolution. */
+.phone-frame {
+  width: fit-content; margin: auto; padding: 11px 5px 10px;
+  background: #091118; border: 2px solid #61787f; border-radius: 12px;
+  position: relative;
+}
+.phone-frame::before, .phone-frame::after {
+  content: ""; position: absolute; left: 50%; transform: translateX(-50%);
+  height: 2px; background: #61787f;
+}
+.phone-frame::before { width: 16px; top: 4px; }
+.phone-frame::after { width: 32px; bottom: 4px; }
+.case-fitforge .workout { grid-area: plot; margin: 0; }
+.case-fitforge .workout figcaption { text-wrap: balance; }
+.case-fitforge p { grid-area: copy; margin-bottom: 0; }
+.case-fitforge > a { grid-area: action; justify-self: start; }
+@media (min-width: 660px) and (max-height: 620px) {
+  .modal-servance { width: min(94vw, 68rem); }
+  .case-servance {
+    display: grid; align-content: center; column-gap: 1.4rem;
+    grid-template-columns: minmax(0, 1.8fr) minmax(16rem, 1fr);
+  }
+  .case-servance .site-preview { grid-row: span 2; align-self: center; margin: 0; }
+  .case-servance p { align-self: end; margin-bottom: .65rem; }
+  .case-servance .line-link { place-self: start; }
+}
+@media (max-width: 610px) {
+  .case-fitforge {
+    grid-template-columns: 6.6rem minmax(0, 1fr);
+    grid-template-areas: "phone copy" "plot plot" "action action";
+    gap: 1.15rem 1rem;
+  }
+  .case-fitforge p { font-size: 1rem; line-height: 1.4; }
+  .phone-preview figcaption { font-size: .9rem; }
+  .project-modal .modal-bar h2 { font-size: clamp(1.25rem, 6vw, 1.65rem); }
+  .project-modal .modal-bar { padding-block: .45rem; }
+}
+@media (max-width: 355px) {
+  .case-fitforge { column-gap: .75rem; }
+  .case-fitforge p { font-size: .96rem; }
+}
 .secret kbd, .secret pre { color: var(--gold); }
 .ticket { padding: 1.1rem; margin-block: 1rem; background: var(--panel); }
 .ticket-status, .ticket-actions, .reset { display: flex; align-items: center; gap: .55rem; flex-wrap: wrap; }
@@ -228,8 +304,8 @@ select { display: block; width: 100%; padding: .54rem; background: var(--paper);
   .career .date { margin: 0 0 .28rem; font-size: 1rem; }
   .job { grid-column: 1; }
   .job strong { font-size: 1.25rem; }
-  .career summary svg { grid-area: 1 / 2 / span 2; align-self: center; width: 1.3rem; }
-  .career details p { padding-left: 0; }
+  .disclosure { grid-area: 1 / 2 / span 2; align-self: center; font-size: 1.45rem; }
+  .mission { padding-inline: 0; }
   .quay { width: 100%; max-width: 30rem; margin: 2.5rem auto -1rem; mask-image: linear-gradient(transparent,black 10%,black 90%,transparent); }
   .profile { gap: .9em; }
   .profile img { width: 56px; }

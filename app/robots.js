@@ -1,3 +1,5 @@
+import { siteUrl } from "./data";
+
 export default function robots() {
   return {
     rules: [
@@ -6,8 +8,7 @@ export default function robots() {
         allow: "/",
       },
     ],
-    sitemap: "https://paul-claus.fr/sitemap.xml",
-    host: "https://paul-claus.fr",
+    sitemap: siteUrl + "/sitemap.xml",
+    host: siteUrl,
   };
 }
-

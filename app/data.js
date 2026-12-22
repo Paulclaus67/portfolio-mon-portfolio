@@ -1,3 +1,6 @@
+export const siteUrl = new URL(
+  process.env.NEXT_PUBLIC_SITE_URL || "https://portfolio-mon-portfolio.vercel.app"
+).origin;
 export const title = "Paul Claus — Consultant .NET et développeur C# à Strasbourg";
 export const description = "Je développe des applications métier chez Actimage pour Euro Information. Découvrez mon parcours, mes projets et une démonstration interactive de gestion d’incidents.";
 export const email = "paul.claus@viacesi.fr";
@@ -17,19 +20,21 @@ export const experiences = [
     company: "Thales",
     date: "2025",
     role: "Refonte d’un outil de configuration réseau en Python.",
-    detail: "Pour mon stage de fin d’études, j’ai repris l’interface d’un outil utilisé par des ingénieurs réseau. Avec l’équipe, j’ai travaillé sur la lisibilité des paramètres de configuration et migré l’interface vers PySide6.",
+    detail: "Les ingénieurs réseau devaient repérer les paramètres critiques dans un outil qu’ils utilisaient tous les jours. Pendant mon stage de fin d’études, j’ai retravaillé leur présentation avec eux et migré l’interface vers PySide6.",
   },
   {
+    id: "milla",
     company: "Milla & Partner",
     date: "2023 – 2024",
     role: "Assistant IA pour l’accueil des nouveaux arrivants.",
-    detail: "À Stuttgart, j’ai recueilli les questions qui revenaient souvent auprès des RH. J’ai travaillé sur les données internes et les consignes données au modèle, puis intégré l’assistant à une interface web.",
+    detail: "À Stuttgart, les nouveaux arrivants posaient souvent les mêmes questions aux RH. J’ai défini avec les équipes les sujets que l’assistant pouvait traiter, adapté ses consignes et intégré le modèle à une interface web.",
   },
   {
+    id: "catalogue",
     company: "Électricité de Strasbourg",
     date: "2023",
     role: "Refonte du catalogue interne, des ateliers à la mise en production.",
-    detail: "J’ai animé des ateliers avec les équipes qui tenaient à jour le catalogue de matériel. J’ai repris l’interface d’administration et la gestion des données en JavaScript, PHP et SQL, puis accompagné la mise en production.",
+    detail: "Les équipes avaient du mal à tenir le catalogue à jour. J’ai animé des ateliers avec elles, repris l’interface d’administration en JavaScript, PHP et SQL, puis accompagné la mise en production.",
   },
   {
     company: "Groupe Schertz",
@@ -47,26 +52,42 @@ export const projects = [
     short: "Gestion des incidents informatiques",
     summary: "Une application pour affecter les tickets, suivre les priorités et les délais de résolution.",
     stack: "C#   /   ASP.NET Core   /   SQL",
-    detail: "J’ai modélisé les tickets, les utilisateurs et les services d’une équipe informatique. L’API REST gère la création, les filtres et la pagination. Les tests unitaires des services métier sont lancés par GitHub Actions.",
+    detail: "J’ai séparé les règles métier de l’interface pour les tester indépendamment. GitHub Actions lance les tests unitaires à chaque envoi de code.",
     action: "Essayer la démo",
   },
   {
     key: "fitforge",
     name: "FitForge",
+    capture: {
+      src: "/captures/fitforge.jpg",
+      width: 89,
+      height: 160,
+      alt: "Écran d’accueil de FitForge sur téléphone, avec la séance du jour et le raccourci pour démarrer un entraînement.",
+    },
     type: "Projet personnel",
     short: "Suivi d’entraînement hors ligne",
-    summary: "Une application pour noter ses séries, planifier une séance et suivre sa progression, même sans réseau.",
-    stack: "React   /   TypeScript   /   Prisma",
-    detail: "J’ai rendu l’application installable sur téléphone avec un service worker pour le mode hors ligne. Les graphiques de progression utilisent Chart.js. Côté serveur, une API Express accède aux données via Prisma.",
+    summary: "À la salle, on peut noter ses séries sans réseau et comparer sa séance à celle de la semaine précédente.",
+    action: "Explorer une séance",
+    stack: "React   /   TypeScript   /   Express   /   Prisma",
+    detail: "J’ai utilisé un service worker pour accéder au carnet sans réseau. Les graphiques Chart.js permettent de comparer les séances.",
     url: github + "/Fit-Forge-Muscu",
     link: "Voir le code sur GitHub",
   },
   {
     key: "servance",
+    capture: {
+      src: "/captures/maison-de-servance.png",
+      width: 1904,
+      height: 911,
+      alt: "Accueil de la Maison de Servance, avec le menu, la galerie et l’accès aux tarifs et disponibilités.",
+    },
+    action: "Découvrir la réalisation",
+    url: "https://maison-de-servance.fr/",
+    link: "Visiter la Maison de Servance",
     name: "Gîte de Servance",
     type: "Projet client",
-    short: "Site d’un gîte dans les Vosges",
-    summary: "Un site pour visiter le gîte en photos, consulter les disponibilités et joindre le propriétaire.",
+    short: "Location dans les Vosges saônoises",
+    summary: "Les visiteurs peuvent parcourir la galerie de la maison, vérifier les disponibilités et contacter le propriétaire.",
     stack: "WordPress   /   HTML   /   CSS",
     detail: "Le propriétaire devait pouvoir mettre le site à jour lui-même. J’ai adapté un thème WordPress, intégré le calendrier et la galerie, puis je l’ai formé à la gestion des disponibilités.",
   },

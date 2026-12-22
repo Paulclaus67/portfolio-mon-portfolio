@@ -3,9 +3,9 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import { Plus } from "lucide-react";
 import { experiences } from "../../data";
 import { CvLink } from "../Links";
+import MissionExample from "../MissionExample";
 
 const Terminal = dynamic(() => import("../EasterEggTerminal"), { ssr: false });
 
@@ -30,9 +30,12 @@ export default function ExperienceSection() {
             <summary>
               <span className="date">{date}</span>
               <span className="job"><strong>{company}</strong>{role}</span>
-              <Plus aria-hidden="true" />
+              <span className="disclosure" aria-hidden="true" />
             </summary>
-            <p id={id}>{detail}</p>
+            <div className="mission" id={id}>
+              <p>{detail}</p>
+              {id && <MissionExample id={id} />}
+            </div>
           </details>
         ))}
         <div className="profile">
@@ -41,7 +44,7 @@ export default function ExperienceSection() {
           </button>
           <div>
             <p>Du catalogue de matériel aux tickets d’incident, mon fil conducteur, ce sont les outils que les équipes utilisent au quotidien.</p>
-            <CvLink>Consulter mon CV</CvLink>
+            <CvLink download>Télécharger le CV</CvLink>
           </div>
         </div>
       </div>
