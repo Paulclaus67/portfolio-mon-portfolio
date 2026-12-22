@@ -34,7 +34,7 @@ function closestKonamiAnchorProfile(target) {
   return Boolean(target.closest('[data-konami-anchor="profile"]'));
 }
 
-export default function KonamiTrigger() {
+export default function KonamiTrigger({ en }) {
   const [open, setOpen] = useState(false);
 
   const indexRef = useRef(0);
@@ -196,5 +196,5 @@ export default function KonamiTrigger() {
   }, [open]);
 
   if (!open) return null;
-  return <KonamiGameOverlay onClose={() => setOpen(false)} />;
+  return <KonamiGameOverlay en={en} onClose={() => setOpen(false)} />;
 }

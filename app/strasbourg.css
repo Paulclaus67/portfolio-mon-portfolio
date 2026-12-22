@@ -1,0 +1,199 @@
+/* A single registration box keeps the sky, the skyline and the reflections
+   aligned with the painting, including cropped landscape and portrait views. */
+.sky-frame { display: none; }
+:root[data-theme="dark"] .sky-frame {
+  position: absolute;
+  display: block;
+  inset: 0 auto 0 var(--align, 50%);
+  width: var(--framing, 100%);
+  transform: translateX(calc(-1 * var(--align, 50%)));
+  opacity: var(--light, 1);
+  pointer-events: none;
+}
+.sky, .afterglow { position: absolute; inset: 0; }
+.sky { mask: var(--skyline) center / 100% 100% no-repeat; }
+.clouds {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 28%;
+  top: 34%;
+  background: url(/strasbourg/nuages.svg) center / 100% 100% no-repeat;
+  opacity: .75;
+  transform: translateX(calc((1 - var(--light, 1)) * 3%));
+}
+
+/* The last band of sunlight fades as the bridge leaves the viewport. */
+.panorama .sky {
+  --skyline: url(/strasbourg/ciel-soir.svg);
+  background:
+    radial-gradient(ellipse 31% 35% at 50% 29%, #061e34ed 5%, #141e43aa 52%, transparent 90%),
+    radial-gradient(ellipse 22% 12% at 63% 59%, #ffce78 0%, #ff9959a8 42%, transparent 95%),
+    linear-gradient(transparent 8%, #31245180 24%, #5d366ccd 39%, #ae536c 49%, #fa835e 56%, #ffc872 63%);
+}
+.panorama .afterglow {
+  background:
+    radial-gradient(ellipse 22% 10% at 58% 59%, #ff8e5147, transparent 95%),
+    radial-gradient(ellipse 31% 19% at 52% 96%, #ee6b5733, transparent 90%);
+}
+@media (min-width: 501px) and (orientation: landscape) {
+  .panorama .sky { mask-image: var(--skyline), linear-gradient(90deg, transparent 12%, black 33%, black 79%, transparent 97%); mask-composite: intersect; }
+  .panorama .clouds { mask-image: radial-gradient(ellipse 22% 64% at 50% 32%, transparent 46%, black); }
+  .strasbourg .intro { isolation: isolate; }
+  .strasbourg .intro-links { position: relative; }
+  :root[data-theme="dark"] .strasbourg .intro-links::before {
+    content: "";
+    position: absolute;
+    inset: -130% -21% -80%;
+    z-index: -1;
+    background: radial-gradient(ellipse closest-side at 60% 51%, #121a37b0 27%, transparent);
+    pointer-events: none;
+  }
+}
+@media (min-aspect-ratio: 5/3) and (min-width: 961px) {
+  .strasbourg .intro { top: 11.5%; }
+  .strasbourg .intro-links { margin-top: .68em; }
+}
+:root[data-theme="dark"] .strasbourg .intro-detail,
+:root[data-theme="dark"] .strasbourg .intro-links button {
+  text-shadow: 0 1px 5px #071629, 0 0 12px #071629aa;
+}
+:root[data-theme="dark"] .strasbourg .panorama { mask-image: linear-gradient(black 87%, transparent); }
+:root[data-theme="dark"] .strasbourg .hero { background: transparent; }
+:root[data-theme="dark"] .strasbourg {
+  background: linear-gradient(#001d29, #031e31 21%, #05172a 44%, #071627 61%, #112039 82%, #17273e 95%);
+}
+
+/* Night falls along the quay, then the light on the desk takes over. */
+:root[data-theme="dark"] .strasbourg .quay-scene::before,
+:root[data-theme="dark"] .strasbourg .quay-scene::after,
+:root[data-theme="dark"] .strasbourg .desktop-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+@media (min-width: 761px) {
+  .strasbourg .quay-scene { position: relative; }
+}
+.strasbourg .quay-scene::before {
+  background: linear-gradient(transparent 2%, #873d694d 21%, #e17a533b 36%, transparent 61%);
+  opacity: calc(1 - var(--light, 1));
+}
+.strasbourg .quay-scene::after {
+  background:
+    radial-gradient(circle at 34% 19%, #ffdb826b, transparent 13%),
+    radial-gradient(ellipse 19% 23% at 66% 53%, #ff96422e, transparent);
+  opacity: var(--light, 1);
+}
+.strasbourg .workshop { border-block-color: transparent; }
+.strasbourg .desk-art {
+  mask-image: linear-gradient(90deg, transparent 10%, black 43%), linear-gradient(transparent, black 12%, black 87%, transparent);
+  mask-composite: intersect;
+}
+.strasbourg .desktop-scene::after {
+  background: radial-gradient(ellipse 20% 30% at 39% 27%, #ffbc5266, transparent);
+  opacity: var(--light, 1);
+}
+:root[data-theme="dark"] .strasbourg #contact { background: transparent; }
+:root[data-theme="dark"] .strasbourg .dawn { mask-image: linear-gradient(transparent, black 45%); }
+
+/* The Ponts Couverts mark the blue hour between work and daybreak. */
+.strasbourg .showcase article:last-child { border-bottom: 0; padding-bottom: clamp(1.75rem, 3vw, 3.75rem); }
+.covered-bridges {
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  pointer-events: none;
+  mask-image: linear-gradient(transparent, black 31%, black 73%, transparent);
+}
+.riverside {
+  position: relative;
+  width: max(100%, 53rem);
+  aspect-ratio: 800 / 128;
+  grid-area: 1 / 1;
+}
+.riverside > div { position: absolute; inset: 0; }
+.horizon {
+  background:
+    radial-gradient(ellipse 32% 21% at 55% 59%, #ffa7719c, transparent),
+    linear-gradient(transparent 2%, #33355a 27%, #91536e 47%, #eb836e 60%, #434264 74%, transparent 98%);
+  opacity: calc(.22 + var(--light, 1) * .78);
+}
+.horizon::before {
+  content: "";
+  position: absolute;
+  inset: 21% 0 42%;
+  background: url(/strasbourg/nuages.svg) center / 100% 100% no-repeat;
+  opacity: .43;
+  transform: translateX(calc(2% * (1 - var(--light, 1))));
+}
+.horizon::after {
+  content: "";
+  width: 2px;
+  height: 2px;
+  position: absolute;
+  background: #eedea9;
+  top: 21%;
+  left: 52%;
+  box-shadow: -2vw 1vw #ffe6c2aa, 6vw 2vw #ffdda9, -17vw 1.5vw #ffddbcbb, -21vw -.8vw #ffefc3,
+              21vw .4vw #fee2cccc, 29vw 2.3vw #ffffff99, -32vw .7vw #f5d6a5, 14vw 1.5vw #ffeac0aa;
+}
+.towers { background: url(/strasbourg/ponts-couverts.svg) center / 100% 100% no-repeat; }
+:root[data-theme="light"] .horizon { background: linear-gradient(transparent, #a4d5ec 40%, #ffdea4 60%, transparent); }
+:root[data-theme="light"] .horizon::after { display: none; }
+:root[data-theme="light"] .towers { opacity: .8; }
+:root[data-theme="light"] .horizon::before { opacity: .15; }
+
+/* Morning. The disk travels behind the buildings, the light on the river
+   appears a little later and shares the same horizontal axis. */
+.dawn .sky {
+  --skyline: url(/strasbourg/ciel-matin.svg);
+  mask-image: var(--skyline), linear-gradient(90deg, transparent 21%, black 34%, black 75%, transparent 92%);
+  mask-composite: intersect;
+  background:
+    radial-gradient(ellipse 26% 20% at 53% 75%, #ffdc7f 0%, #ffb368 34%, transparent 88%),
+    linear-gradient(transparent 16%, #31416588 37%, #816087 54%, #e88277 65%, #ffc36b 75%);
+}
+.dawn .clouds { top: 51%; height: 23%; opacity: .59; transform: scaleX(-1) translateX(calc((1 - var(--light, 1)) * 4%)); }
+.sun {
+  position: absolute;
+  background: linear-gradient(#fffde1, #ffeb96);
+  width: 4.5%;
+  aspect-ratio: 1;
+  left: 53%;
+  top: 73%;
+  clip-path: polygon(34% 0,66% 0,66% 4%,76% 4%,76% 9%,84% 9%,84% 16%,91% 16%,91% 24%,96% 24%,96% 34%,100% 34%,100% 66%,96% 66%,96% 76%,91% 76%,91% 84%,84% 84%,84% 91%,76% 91%,76% 96%,66% 96%,66% 100%,34% 100%,34% 96%,24% 96%,24% 91%,16% 91%,16% 84%,9% 84%,9% 76%,4% 76%,4% 66%,0 66%,0 34%,4% 34%,4% 24%,9% 24%,9% 16%,16% 16%,16% 9%,24% 9%,24% 4%,34% 4%);
+  transform: translate(-50%, calc(45% - 95% * var(--rise, 1)));
+}
+.dawn .afterglow {
+  opacity: calc(.4 + .6 * var(--rise, 1));
+  background: radial-gradient(ellipse 12% 13% at 53% 75%, #ffdb7c80, transparent),
+              radial-gradient(ellipse 28% 7% at 53% 76%, #ff8b493d, transparent),
+              radial-gradient(ellipse 12% 21% at 53% 85%, #f590383d, transparent);
+}
+.sun-path {
+  position: absolute;
+  width: 10%;
+  left: 48%;
+  top: 83.3%;
+  height: 17%;
+  opacity: clamp(0, calc((var(--rise, 1) - .42) * 1.65), 1);
+}
+@media (max-width: 900px) {
+  .strasbourg .desk-art { mask-image: linear-gradient(transparent, black 22%, black 86%, transparent); }
+}
+@media (max-width: 500px), (orientation: portrait) {
+  .panorama .sky {
+    --skyline: url(/strasbourg/ciel-soir-mobile.svg);
+    background:
+      radial-gradient(ellipse 24% 10% at 59% 77%, #ffcd73 0%, transparent 95%),
+      linear-gradient(transparent 13%, #14203b7a 33%, #312856d9 48%, #674072 57%, #bc5b77 66%, #ff915c 73%, #ffd67b 78%);
+  }
+  .panorama .clouds { top: 56%; height: 21%; width: 149%; left: -24%; }
+  .panorama .afterglow {
+    background: radial-gradient(ellipse 26% 7% at 56% 77%, #ff935040, transparent),
+                radial-gradient(ellipse 36% 12% at 52% 97%, #ff805533, transparent);
+  }
+}

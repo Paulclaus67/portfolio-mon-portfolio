@@ -1,4 +1,4 @@
-import { title, description, email, github, linkedin, siteUrl } from "../data";
+import { description, email, github, linkedin, siteUrl } from "../data";
 
 const PERSON_NAME = "Paul Claus";
 
@@ -27,18 +27,8 @@ export default function StructuredData() {
         url: `${siteUrl}/`,
         name: "Portfolio Paul Claus",
         description: description,
-        inLanguage: "fr-FR",
+        inLanguage: ["fr-FR", "en"],
         publisher: { "@id": `${siteUrl}/#paul-claus` },
-      },
-      {
-        "@type": "WebPage",
-        "@id": `${siteUrl}/#webpage`,
-        url: `${siteUrl}/`,
-        name: title,
-        description: description,
-        inLanguage: "fr-FR",
-        isPartOf: { "@id": `${siteUrl}/#website` },
-        about: { "@id": `${siteUrl}/#paul-claus` },
       },
     ],
   };

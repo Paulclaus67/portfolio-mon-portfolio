@@ -3,7 +3,7 @@ export const siteUrl = new URL(
 ).origin;
 export const title = "Paul Claus — Consultant .NET et développeur C# à Strasbourg";
 export const description = "Je développe des applications métier chez Actimage pour Euro Information. Découvrez mon parcours, mes projets et une démonstration interactive de gestion d’incidents.";
-export const email = "paul.claus@viacesi.fr";
+export const email = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "paul.claus@viacesi.fr";
 export const linkedin = "https://www.linkedin.com/in/paul-claus/";
 export const github = "https://github.com/Paulclaus67";
 export const cv = "/Paul_Claus_CV.pdf";
@@ -11,14 +11,14 @@ export const cv = "/Paul_Claus_CV.pdf";
 export const experiences = [
   {
     company: "Actimage",
-    date: "Mars 2026 – auj.",
+    date: "Depuis mars 2026",
     detail: "En mission chez Euro Information, je développe et maintiens des applications web en C# et ASP.NET Core.",
   },
   {
     id: "thales",
     company: "Thales",
-    date: "2025",
-    detail: "Les ingénieurs réseau devaient repérer les paramètres critiques dans un outil qu’ils utilisaient tous les jours. Pendant mon stage de fin d’études, j’ai retravaillé leur présentation avec eux et migré l’interface vers PySide6.",
+    date: "Fév. – août 2025",
+    detail: "À Gennevilliers, les ingénieurs réseau devaient repérer les paramètres critiques dans leur outil de configuration. Pendant mon stage de fin d’études, j’ai revu avec eux l’ordre des informations et migré l’interface Python vers PySide6.",
   },
   {
     id: "milla",
@@ -34,8 +34,8 @@ export const experiences = [
   },
   {
     company: "Groupe Schertz",
-    date: "Stage",
-    detail: "J’ai automatisé une partie du déploiement avec des scripts Bash et accompagné les utilisateurs à distance avec TeamViewer.",
+    date: "Avr. – juil. 2022",
+    detail: "Pendant mon stage en administration système, j’ai automatisé une partie du déploiement avec des scripts Bash et accompagné les utilisateurs à distance avec TeamViewer.",
   },
 ];
 
@@ -46,21 +46,15 @@ export const projects = [
     type: "Projet personnel",
     summary: "Un export de stock échoue peu avant le départ du camion. Qui s’en occupe et dans quel délai ?",
     stack: "C# · ASP.NET Core · SQL",
-    detail: "J’ai séparé les règles métier de l’interface pour les tester indépendamment. GitHub Actions lance les tests unitaires à chaque envoi de code.",
+    detail: "J’ai isolé les règles métier dans des services C# pour les tester sans ouvrir l’interface. GitHub Actions exécute les tests unitaires à chaque envoi de code.",
   },
   {
     key: "fitforge",
     name: "FitForge",
-    capture: {
-      src: "/captures/fitforge.jpg",
-      width: 89,
-      height: 160,
-      alt: "Écran d’accueil de FitForge sur téléphone, avec la séance du jour et le raccourci pour démarrer un entraînement.",
-    },
     type: "Projet personnel",
-    summary: "À la salle, combien de répétitions avais-je faites la semaine dernière ? Le carnet permet de retrouver ses séries et d’en noter de nouvelles, même sans réseau.",
+    summary: "Troisième série ou quatrième ? Une interruption suffit pour perdre le fil. J’ai créé FitForge pour retrouver ma séance au bon exercice, même après avoir fermé l’application.",
     stack: "React · TypeScript · Express · Prisma",
-    detail: "J’ai utilisé un service worker pour accéder au carnet sans réseau. Les graphiques Chart.js permettent de comparer les séances.",
+    detail: "Je conserve sur le téléphone l’exercice en cours, la série et l’heure de départ. Chart.js permet de comparer la durée des séances terminées.",
     url: github + "/Fit-Forge-Muscu",
     link: "GitHub",
   },

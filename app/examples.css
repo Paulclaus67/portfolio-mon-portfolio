@@ -2,22 +2,9 @@
 .example figcaption { font: 500 1.04em/1.35 var(--pixel); color: var(--gold); margin-bottom: .65rem; }
 .example dl, .example dd, .steps { margin: 0; }
 .example dt { color: var(--muted); }
-.changes, .port-readout { display: grid; gap: .6em 1em; }
+.changes { display: grid; gap: .6em 1em; }
 .changes { grid-template-columns: auto 1fr; }
 .changes dt { font-weight: 580; }
-.ports { display: flex; gap: .4rem; border-bottom: 1px solid var(--rule); }
-.ports button {
-  display: inline-flex; align-items: center; gap: .5em; padding-inline: .5em;
-  min-height: 44px; border-bottom: 2px solid transparent;
-}
-.ports button[aria-pressed="true"] { border-color: currentColor; color: var(--gold); }
-.socket {
-  width: 1.18em; height: 1em; border: 2px solid currentColor;
-  background: repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 3px) center top / 70% 40% no-repeat;
-}
-.port-readout { grid-template-columns: 1fr 1.3fr; padding-top: .6em; }
-.port-readout dt { font-size: .9em; }
-.port-readout dd { font-weight: 580; }
 .steps { list-style: none; padding: 0 0 0 .28rem; }
 .steps li { position: relative; padding: 0 0 .7em 1.1em; }
 .steps li:last-child { padding-bottom: 0; }

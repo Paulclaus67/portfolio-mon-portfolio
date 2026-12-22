@@ -30,3 +30,7 @@
 :root[data-theme="dark"] .to-night,
 :root[data-still="true"] .credits .stop,
 :root:not([data-still="true"]) .credits .play { display: none; }
+@media (max-width: 500px) {
+  :root { --scene: url(/strasbourg/mobile-sm.webp); }
+  :root[data-theme="light"] { --scene: url(/strasbourg/jour-mobile-sm.webp); }
+}

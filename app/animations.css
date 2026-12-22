@@ -1,5 +1,15 @@
+.quay-bike {
+  position: absolute; width: clamp(32px, 3.4vw, 72px); left: 17%; bottom: 20%;
+  filter: drop-shadow(0 -1px 0 #f4bc6c);
+}
+:root[data-theme="light"] .quay-bike { bottom: 24%; }
+@media (max-width: 760px) { .quay-bike { left: 6%; bottom: 20%; } }
 @media (prefers-reduced-motion: no-preference) {
   html:not([data-still="true"]) { scroll-behavior: smooth; }
+  :root:not([data-still="true"]) .project-shortcuts a, :root:not([data-still="true"]) .line-link svg {
+    transition: color .18s, transform .18s;
+  }
+  :root:not([data-still="true"]) .copy button:hover svg { transform: translateX(3px); }
   .stars, .stars::before, .stars::after {
     position: absolute; width: 3px; height: 3px; color: #ffe4a4; background: currentColor;
     animation: twinkle 4s steps(6) infinite alternate;

@@ -6,7 +6,7 @@ import Modal from "./Modal";
 const labels = ["var", "let", "const", "if", "else", "for", "while", "function", "class", "async", "AI"];
 const arrows = { left: ["←", "Gauche"], up: ["↑", "Haut"], down: ["↓", "Bas"], right: ["→", "Droite"] };
 
-export default function KonamiGameOverlay({ onClose }) {
+export default function KonamiGameOverlay({ onClose, en }) {
   const pointerStartRef = useRef(null);
 
   const getValueAt = useCallback((tiles, id) => {
@@ -265,11 +265,11 @@ export default function KonamiGameOverlay({ onClose }) {
   };
 
   return (
-    <Modal title="2048" className="game" onClose={onClose}>
-      <p>Fais glisser les tuiles ou utilise les flèches pour fusionner les nombres identiques.</p>
+    <Modal en={en} title="2048" className="game" onClose={onClose}>
+      <p>{en ? "Swipe or use the arrow keys to merge matching numbers." : "Fais glisser les tuiles ou utilise les flèches pour fusionner les nombres identiques."}</p>
       <div className="score" role="status">
         <span>Score {game.score}</span>
-        <span>Record {game.best}</span>
+        <span>{en ? "Best" : "Record"} {game.best}</span>
       </div>
       <div className="board" onPointerDown={handlePointerDown} onPointerUp={handlePointerUp}
         onPointerCancel={() => { pointerStartRef.current = null; }}>
@@ -285,12 +285,12 @@ export default function KonamiGameOverlay({ onClose }) {
           );
         })}
       </div>
-      {(game.over || game.won) && <p role="status">{game.over ? "Partie terminée." : "2048 atteint !"}</p>}
+      {(game.over || game.won) && <p role="status">{game.over ? (en ? "Game over." : "Partie terminée.") : (en ? "You reached 2048!" : "2048 atteint !")}</p>}
       <div className="directions">
         {Object.entries(arrows).map(([dir, [symbol, label]]) => (
-          <button key={dir} aria-label={label} onClick={() => applyMove(dir)} disabled={game.over}>{symbol}</button>
+          <button key={dir} aria-label={en ? dir : label} onClick={() => applyMove(dir)} disabled={game.over}>{symbol}</button>
         ))}
-        <button className="line-link" onClick={resetGame}>Rejouer</button>
+        <button className="line-link" onClick={resetGame}>{en ? "Play again" : "Rejouer"}</button>
       </div>
     </Modal>
   );

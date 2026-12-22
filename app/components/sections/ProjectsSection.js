@@ -1,40 +1,35 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
-import { ArrowDown, ArrowRight, ZoomIn } from "lucide-react";
-import { projects } from "../../data";
+import { ArrowDown, ArrowRight } from "lucide-react";
+import { projectList, casePath } from "../../content";
 import { LinkLine } from "../Links";
 import Modal from "../Modal";
 import IncidentDemo, { TicketPreview, useTicket } from "../IncidentDemo";
-import WorkoutExample from "../WorkoutExample";
+import FitGallery from "../FitGallery";
+import { DeskCat } from "../PixelArt";
+import SitePreview from "../SitePreview";
 
-function SitePreview({ capture }) {
-  return (
-    <figure>
-      <a className="site-shot" href={capture.src} target="_blank" rel="noreferrer">
-        <div className="gite">
-          <div>maison-de-servance.fr</div>
-          <Image unoptimized {...capture} alt={capture.alt} />
-        </div>
-        <span className="note">Capture originale · Accueil<span>Agrandir <ZoomIn size={16} aria-hidden="true" /></span></span>
-      </a>
-    </figure>
-  );
-}
-
-export default function ProjectsSection() {
+export default function ProjectsSection({ en }) {
+  const projects = projectList(en);
   const [active, setActive] = useState(null);
-  const ticket = useTicket();
+  const ticket = useTicket(en);
 
   return (
     <section id="projets" aria-labelledby="projects-heading">
       <div className="workshop">
+        <div className="desk-art" data-light="lamps" aria-hidden="true">
+          <div className="desktop-scene">
+            <span className="monitor"><i /></span>
+            <DeskCat />
+            <span className="steam" />
+          </div>
+        </div>
         <div className="wrap">
-          <h2 id="projects-heading" className="display">Projets choisis</h2>
+          <h2 id="projects-heading" className="display">{en ? "Selected work" : "Projets choisis"}</h2>
           <div className="project-shortcuts">
             {projects.map(({ key, name }) => (
-              <a key={key} href={"#" + key}>{key === "servance" ? "Le gîte" : name}<ArrowDown aria-hidden="true" /></a>
+              <a key={key} className={"jump-" + key} href={"#" + key}>{key === "servance" ? (en ? "Servance" : "Le gîte") : name}<ArrowDown aria-hidden="true" /></a>
             ))}
           </div>
         </div>
@@ -42,44 +37,43 @@ export default function ProjectsSection() {
       <div className="wrap showcase">
         {projects.map(project => {
           const { key, name, type, summary, stack, capture, url, link, detail } = project;
-          const open = () => setActive(project);
           return (
             <article key={key} id={key} aria-labelledby={key + "-title"}>
               <div className="copy">
                 <span className="tag">{type}</span>
                 <h3 id={key + "-title"}>{name}</h3>
                 <p>{summary}</p>
-                {key === "incidentflow" && <p>J’ai isolé les règles de priorité de l’interface pour pouvoir les tester à chaque modification.</p>}
+                {key === "incidentflow" && <p>{en ? "I built a C# API to assign incidents and track deadlines. Try resolving the logistics team’s ticket." : "J’ai construit une API en C# pour attribuer les tickets et suivre leurs échéances. Essaie de résoudre celui de la logistique."}</p>}
                 {key === "servance" && <p>{detail}</p>}
                 <p className="tech">{stack}</p>
-                {key !== "servance" && (
-                  <button className="line-link" aria-haspopup="dialog" onClick={open}>
-                    {key === "incidentflow" ? "Voir les choix techniques" : "Explorer une séance"}
-                    <ArrowRight aria-hidden="true" />
+                {key === "incidentflow" && (
+                  <button className="line-link" aria-haspopup="dialog" onClick={() => setActive(project)}>
+                    {en ? "Try the demo" : "Tester la démo"} <ArrowRight aria-hidden="true" />
                   </button>
                 )}
+                <a className="line-link" href={casePath(key, en)}>
+                  {key === "incidentflow" ? "Architecture" : (en ? "View project" : "Voir le projet")}
+                  <ArrowRight aria-hidden="true" />
+                </a>
                 {url && <LinkLine href={url}>{link}</LinkLine>}
               </div>
               {key === "incidentflow" && <TicketPreview ticket={ticket} />}
-              {key === "fitforge" && <WorkoutExample preview onOpen={open} />}
-              {key === "servance" && <SitePreview capture={capture} />}
+              {key === "fitforge" && <FitGallery en={en} />}
+              {key === "servance" && <SitePreview en={en} capture={capture} />}
             </article>
           );
         })}
       </div>
+      <div className="covered-bridges" data-light="blue-hour" aria-hidden="true">
+        <div className="riverside">
+          <div className="horizon" />
+          <div className="towers" />
+        </div>
+      </div>
       {active && (
-        <Modal title={active.name} className="project-modal" onClose={() => setActive(null)}>
-          {active.key === "incidentflow" ? <IncidentDemo ticket={ticket} detail={active.detail} /> : (
-            <div className="case case-fitforge">
-              <figure className="phone-preview">
-                <div className="phone-frame"><Image unoptimized {...active.capture} alt={active.capture.alt} /></div>
-                <figcaption>Accueil mobile</figcaption>
-              </figure>
-              <WorkoutExample />
-              <p>{active.detail}</p>
-              <LinkLine href={active.url}>Voir le code sur GitHub</LinkLine>
-            </div>
-          )}
+        <Modal title={active.name} en={en} className="project-modal" onClose={() => setActive(null)}>
+          <IncidentDemo ticket={ticket} />
+          <a className="line-link" href={casePath(active.key, en)}>{en ? "Explore architecture" : "Voir l’architecture"} <ArrowRight /></a>
         </Modal>
       )}
     </section>

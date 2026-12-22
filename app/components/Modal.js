@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { X } from "lucide-react";
 
-export default function Modal({ title, children, onClose, className = "" }) {
+export default function Modal({ en, title, children, onClose, className = "" }) {
   const ref = useRef(null);
 
   useEffect(() => {
@@ -25,7 +25,7 @@ export default function Modal({ title, children, onClose, className = "" }) {
       <div className="dialog-content">
         <header className="modal-bar">
           <h2>{title}</h2>
-          <button className="icon-btn" onClick={onClose} aria-label="Fermer"><X /></button>
+          <button className="icon-btn" onClick={onClose} aria-label={en ? "Close" : "Fermer"}><X /></button>
         </header>
         {children}
       </div>

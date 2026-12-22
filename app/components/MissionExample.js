@@ -1,39 +1,28 @@
-"use client";
-
-import { useState } from "react";
-
-// Illustrative values only. No internal names or real network settings.
-const interfaces = [
-  { name: "Port 01", network: "Bureau", speed: "1 Gbit/s" },
-  { name: "Port 02", network: "Atelier", speed: "100 Mbit/s" },
-];
-
-function NetworkExample() {
-  const [selected, setSelected] = useState(0);
-  const current = interfaces[selected];
-
-  return (
-    <figure className="example">
-      <figcaption>Configuration réseau · Exemple fictif</figcaption>
-      <div className="ports" role="group" aria-label="Choisir le port à examiner">
-        {interfaces.map(({ name }, index) => (
-          <button key={name} aria-pressed={selected === index} onClick={() => setSelected(index)}>
-            <span className="socket" aria-hidden="true" />{name}
-          </button>
-        ))}
-      </div>
-      <dl className="port-readout" aria-live="polite" aria-atomic="true">
-        <div><dt>Réseau</dt><dd>{current.network}</dd></div>
-        <div><dt>Débit configuré</dt><dd>{current.speed}</dd></div>
-      </dl>
-    </figure>
-  );
-}
-
-export default function MissionExample({ id }) {
+export default function MissionExample({ id, en }) {
+  if (en) {
+    const samples = {
+      thales: ["Python interface · Example", "Select the port.", "Read its network and speed together.", "Check both against the expected configuration."],
+      milla: ["Onboarding · Sample exchange", "“Where can I find the welcome guide?”", "The model uses its instructions and internal information.", "“Open the HR section of the intranet and select Onboarding.”"],
+      catalogue: ["Updating a product · Example", "Before the redesign, the reference and stock level were hard to find.", "The updated form highlights both fields to make quantities easier to check."],
+    };
+    const [caption, ...steps] = samples[id];
+    return <figure className="example">
+      <figcaption>{caption}</figcaption>
+      <ol className="steps">{steps.map(step => <li key={step}>{step}</li>)}</ol>
+    </figure>;
+  }
   switch (id) {
     case "thales":
-      return <NetworkExample />;
+      return (
+        <figure className="example">
+          <figcaption>Interface Python · Schéma de principe</figcaption>
+          <ol className="steps">
+            <li><strong>Sélection</strong> · L’ingénieur choisit le port à examiner.</li>
+            <li><strong>Lecture</strong> · Le réseau associé et le débit configuré apparaissent ensemble.</li>
+            <li><strong>Vérification</strong> · Il peut comparer ces valeurs à la configuration attendue avant de la modifier.</li>
+          </ol>
+        </figure>
+      );
     case "milla":
       return (
         <figure className="example">

@@ -1,9 +1,10 @@
-import { ArrowDown, ArrowUpRight, Download } from "lucide-react";
+import CvViewer from "./CvViewer";
+import { ArrowDown, ArrowUpRight, Download, Mail } from "lucide-react";
 import { cv } from "../data";
 
 export function LinkLine({ href, children, className = "" }) {
   const local = href.startsWith("#");
-  const Icon = local ? ArrowDown : ArrowUpRight;
+  const Icon = local ? ArrowDown : href.startsWith("mailto:") ? Mail : ArrowUpRight;
   return (
     <a className={"line-link " + className} href={href}
       target={local || href.startsWith("mailto:") ? undefined : "_blank"} rel="noreferrer">
@@ -12,7 +13,7 @@ export function LinkLine({ href, children, className = "" }) {
   );
 }
 
-export function CvLink({ children = "Mon CV", download = false }) {
+export function CvLink({ en, children = "Mon CV", download = false }) {
   if (download) {
     return (
       <a className="line-link" href={cv} download>
@@ -20,5 +21,5 @@ export function CvLink({ children = "Mon CV", download = false }) {
       </a>
     );
   }
-  return <LinkLine href={cv}>{children}</LinkLine>;
+  return <CvViewer en={en} />;
 }

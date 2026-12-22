@@ -1,12 +1,9 @@
-import { siteUrl } from "./data";
+import { siteUrl, projects } from "./data";
+import { casePath } from "./content";
 
 export default function sitemap() {
-  return [
-    {
-      url: siteUrl + "/",
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-  ];
+  return [false, true].flatMap(en => [
+    { url: siteUrl + (en ? "/en" : "/"), priority: 1 },
+    ...projects.map(({ key }) => ({ url: siteUrl + casePath(key, en), priority: 0.8 })),
+  ]);
 }
