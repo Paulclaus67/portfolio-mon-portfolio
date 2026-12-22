@@ -25,11 +25,20 @@ export default function ExperienceSection() {
     <section className="journey wrap" id="experience" aria-labelledby="career-heading">
       <div className="career">
         <h2 className="display" id="career-heading">Parcours</h2>
-        {experiences.map(({ id, company, date, role, detail }) => (
-          <details key={company} name="job">
+        <div className="profile">
+          <button data-konami-anchor="profile" onClick={touchPortrait} aria-label="Portrait de Paul Claus, cinq clics pour un secret">
+            <Image src="/Paul_PDP_New.jpg" width="124" height="144" alt="Paul Claus" draggable="false" />
+          </button>
+          <div>
+            <p>À Strasbourg, j’ai travaillé avec les équipes qui gèrent le catalogue de matériel. Chez Thales, j’ai revu avec les ingénieurs réseau leur outil de configuration.</p>
+            <CvLink download>Télécharger le CV</CvLink>
+          </div>
+        </div>
+        {experiences.map(({ id, company, date, detail }, index) => (
+          <details key={company} name="job" open={index === 0}>
             <summary>
               <span className="date">{date}</span>
-              <span className="job"><strong>{company}</strong>{role}</span>
+              <span className="job"><strong>{company}</strong></span>
               <span className="disclosure" aria-hidden="true" />
             </summary>
             <div className="mission" id={id}>
@@ -38,15 +47,7 @@ export default function ExperienceSection() {
             </div>
           </details>
         ))}
-        <div className="profile">
-          <button data-konami-anchor="profile" onClick={touchPortrait} aria-label="Portrait de Paul Claus, cinq clics pour un secret">
-            <Image src="/Paul_PDP_New.jpg" width="72" height="72" alt="Paul Claus" draggable="false" />
-          </button>
-          <div>
-            <p>Du catalogue de matériel aux tickets d’incident, mon fil conducteur, ce sont les outils que les équipes utilisent au quotidien.</p>
-            <CvLink download>Télécharger le CV</CvLink>
-          </div>
-        </div>
+
       </div>
       <div className="quay">
         <Image src="/strasbourg/quai.webp" unoptimized width="1100" height="1100" alt="Un vélo et un chat sur le quai, sous un réverbère de Strasbourg." />

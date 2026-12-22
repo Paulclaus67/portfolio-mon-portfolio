@@ -15,12 +15,12 @@ Ouvrir [localhost:3000](http://localhost:3000). Aucune clé d’API n’est néc
 
 ## Contenu
 
-- `app/data.js` regroupe les expériences, projets, compétences et coordonnées.
+- `app/data.js` regroupe les expériences, projets et coordonnées.
 - `app/components/sections/` contient les sections de la page. Le CV se trouve dans `public/Paul_Claus_CV.pdf`.
 - `app/components/IncidentDemo.js` simule le traitement d’un ticket fictif. La démonstration tourne dans le navigateur et se réinitialise à la fermeture.
 - `app/components/MissionExample.js` présente les missions à l’aide de schémas simplifiés et d’exemples fictifs sans données internes.
 - `app/components/WorkoutExample.js` calcule le volume de cinq séances fictives pour illustrer le suivi de progression dans FitForge.
-- `public/strasbourg/` contient les décors WebP. Les captures originales de FitForge et de la Maison de Servance se trouvent dans `public/captures/`. Les classes `.screen-fitforge` et `.screen-servance` les positionnent sur les écrans du bureau illustré. Les fiches les affichent aussi sans perspective. L’aperçu pour les réseaux sociaux utilise une copie JPEG du panorama dans `app/partage.jpg`.
+- `public/strasbourg/` contient les décors WebP. Les captures originales de FitForge et de la Maison de Servance se trouvent dans `public/captures/`. `app/projects.css` définit le bureau illustré et la présentation des trois projets. La fiche FitForge donne accès à l’original et au graphique interactif. La capture du gîte peut être agrandie. L’aperçu pour les réseaux sociaux utilise une copie JPEG du panorama dans `app/partage.jpg`.
 - `app/Quais.otf` contient uniquement les caractères utilisés par le nom et les titres actuels. Outfit et Pixelify Sans sont distribuées localement via Fontsource.
 - `app/theme.css` définit les deux palettes et les panoramas pour chaque orientation. La nuit est la valeur initiale. Les préférences de thème et d’animation sont mémorisées localement.
 - `app/animations.css` respecte le réglage de réduction des animations de l’appareil.
@@ -29,7 +29,7 @@ Ouvrir [localhost:3000](http://localhost:3000). Aucune clé d’API n’est néc
 
 Exécuter `npm run lint` et `npm run build`. Sous Bash, `bash test-quality.sh` vérifie également la présence des médias avant ces étapes. Utiliser `npm start` pour prévisualiser le build.
 
-Avant publication, vérifier les ancres, le menu mobile, les fiches du parcours, la sélection des trois projets et les liens de contact au clavier et au toucher. Dans la démo, attribuer le ticket, changer sa priorité, le prendre en charge, le résoudre, puis le rouvrir et consulter son historique.
+Avant publication, vérifier les ancres, la navigation mobile, les fiches du parcours, les trois projets et leurs raccourcis et les liens de contact au clavier et au toucher. Dans la démo, attribuer le ticket, changer sa priorité, le prendre en charge, le résoudre, puis le rouvrir et consulter son historique.
 
 ## Licence
 

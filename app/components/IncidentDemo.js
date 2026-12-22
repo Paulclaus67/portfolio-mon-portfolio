@@ -3,15 +3,15 @@
 import { useState } from "react";
 import { RotateCcw } from "lucide-react";
 
-const deadlines = { Basse: "demain à 9 h", Normale: "17 h", Haute: "13 h", Critique: "10 h" };
+const deadlines = { Basse: "demain à 9 h", Normale: "17 h", Haute: "13 h", Critique: "10 h" };
 const initial = {
   owner: "",
-  priority: "Normale",
+  priority: "Critique",
   status: "Ouvert",
   history: ["Ticket créé à 9 h par le service logistique."],
 };
 
-export default function IncidentDemo({ detail }) {
+export function useTicket() {
   const [ticket, setTicket] = useState(initial);
   const { owner, priority, status, history } = ticket;
   const done = status === "Résolu";
@@ -21,11 +21,43 @@ export default function IncidentDemo({ detail }) {
   }
 
   function progress() {
-    if (done) change({ status: "Ouvert" }, "Ticket rouvert.");
-    else if (status === "Ouvert") change({ status: "En cours" }, "Prise en charge par " + owner + ".");
+    if (done) change({ status: "Ouvert", owner: "" }, "Ticket rouvert.");
+    else if (status === "Ouvert") change({ status: "En cours", owner: owner || "Paul" }, "Prise en charge par " + (owner || "Paul") + ".");
     else change({ status: "Résolu" }, "Export rétabli. Incident résolu par " + owner + ".");
   }
 
+  return { ...ticket, deadline: deadlines[priority], change, progress, reset: () => setTicket(initial) };
+}
+
+export function TicketPreview({ ticket }) {
+  const { owner, priority, deadline, status, progress, reset } = ticket;
+  return (
+    <figure>
+      <div className="panel">
+        <div className="bar"><i className="logo" /><b>IncidentFlow</b>Logistique <span className="avatar">PC</span></div>
+        <div className="overview">
+          <div className="crumb">Incidents　 /　 Logistique　 /　 INC-042</div>
+          <h4>Export du stock impossible</h4>
+          <p>Le fichier est vide. Le transporteur arrive à 11 h.</p>
+          <div className="facts">
+            <div><span>Priorité</span><b className={priority === "Critique" ? "red" : ""}>{priority}</b></div>
+            <div><span>Responsable</span><b>{owner || "À attribuer"}</b></div>
+            <div><span>Échéance</span><b>{deadline}</b></div>
+          </div>
+          <div className="log">
+            <b role="status"><i className="dot" />{status}</b>
+            <button onClick={progress}>{status === "Ouvert" ? "Prendre en charge" : status === "Résolu" ? "Rouvrir" : "Résoudre"}</button>
+          </div>
+        </div>
+      </div>
+      <figcaption className="note">Démo locale · Ticket fictif<button onClick={reset}>Recommencer</button></figcaption>
+    </figure>
+  );
+}
+
+export default function IncidentDemo({ detail, ticket }) {
+  const { owner, priority, status, history, change, progress, reset } = ticket;
+  const done = status === "Résolu";
   return (
     <div className="demo">
       <p className="pixel-label">Démo locale · Ticket fictif</p>
@@ -48,12 +80,12 @@ export default function IncidentDemo({ detail }) {
             </select>
           </label>
         </div>
-        <p aria-live="polite">Échéance simulée à partir de 9 h → <strong>{deadlines[priority]}</strong></p>
+        <p aria-live="polite">Échéance simulée à partir de 9&nbsp;h → <strong>{deadlines[priority]}</strong></p>
         <div className="ticket-actions">
           <button className="primary" disabled={!owner} onClick={progress}>
             {done ? "Rouvrir" : status === "Ouvert" ? "Prendre en charge" : "Résoudre"}
           </button>
-          <button className="reset" onClick={() => setTicket(initial)}><RotateCcw size={16}/> Recommencer</button>
+          <button className="reset" onClick={reset}><RotateCcw size={16}/> Recommencer</button>
         </div>
         <p className="latest" aria-live="polite">{!owner ? "Attribuez le ticket pour commencer." : history[0]}</p>
       </div>
@@ -61,7 +93,7 @@ export default function IncidentDemo({ detail }) {
         <summary>Historique du ticket ({history.length})</summary>
         <ol>{history.map((item, index) => <li key={history.length - index}>{item}</li>)}</ol>
       </details>
-      <details>
+      <details open>
         <summary>Comment fonctionne IncidentFlow ?</summary>
         <p>Cette démo fonctionne dans le navigateur avec des délais fictifs. Elle n’envoie rien au serveur.</p>
         <figure className="example">

@@ -6,7 +6,6 @@
 .display { font-size: clamp(2.65rem,5.25vw,6.1rem); }
 .pixel-label, .date { color: var(--gold); font: 500 1.08em/1.26 var(--pixel); }
 .pixel-label { text-transform: uppercase; letter-spacing: .12em; }
-.project-copy .pixel-label { font-size: .9em; }
 @media (max-width: 760px) {
   .display { font-size: clamp(2.18rem, 10.1vw, 4rem); }
 }

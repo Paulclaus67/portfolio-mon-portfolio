@@ -21,7 +21,6 @@
     animation: river 2.7s steps(8) infinite alternate;
   }
   .dawn .ripples { clip-path: inset(85% 16% 0); }
-  .desk-scene { animation: develop .36s ease-out; }
   dialog[open] { animation: develop .2s ease-out; }
   @media (max-width: 500px), (orientation: portrait) {
     .lit-windows { background: radial-gradient(ellipse 3% 2.4% at 10% 76%, #ffd783, transparent); }
