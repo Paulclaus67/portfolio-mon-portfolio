@@ -6,7 +6,18 @@
 .copy-action input { display: block; max-width: 100%; padding: .5em; }
 .copy-action button:hover, .study-nav a:hover, .cv-links a:hover { color: var(--gold); }
 .social .copy-action { font-size: .86em; }
-.masthead nav a:last-child { font: 500 1em var(--pixel); color: var(--gold); justify-content: center; min-width: 28px; }
+.language { justify-content: center; min-width: 44px; }
+.flag {
+  position: relative; width: clamp(1.875rem, 2.6vw, 2.75rem);
+  margin: 0 .35rem .25rem 0; box-shadow: 0 0 0 1px #fff6df70, 0 2px 4px #00131e55;
+}
+.flag svg { width: 100%; }
+.flag span {
+  position: absolute; right: -.4rem; bottom: -.37rem;
+  padding: .08rem .22rem .12rem; font: 700 clamp(.76rem, .95vw, 1rem)/1 var(--pixel);
+  background: #001d29; color: #fff6df; box-shadow: 0 0 0 1px #fff6df99; text-shadow: none;
+}
+.language:is(:hover, :focus-visible) .flag span { color: #ffba40; box-shadow: 0 0 0 1px #ffba40; }
 [data-status=open] { --state: #9c3e17; }
 [data-status=taken] { --state: #1452aa; }
 [data-status=done] { --state: #0c715d; }
@@ -93,14 +104,14 @@
   .study h1 { font-size: clamp(2.28rem,9vw,4rem); }
   .study-body, .lost { grid-template-columns: minmax(0,1fr); gap: 2.4rem; max-width: 39rem; }
   .study-nav { font-size: .95rem; gap: 1em; }
-  .desktop-scene { background-image: url(/strasbourg/atelier-sm.webp); }
-  :root[data-theme=light] .desktop-scene { background-image: url(/strasbourg/atelier-jour-sm.webp); }
-  .dawn { --scene: url(/strasbourg/aube-sm.webp); }
-  :root[data-theme=light] .dawn { --scene: url(/strasbourg/jour-sm.webp); }
+  .desktop-scene { --scene: url(/strasbourg/atelier-sm.webp); --avif: url(/strasbourg/atelier-sm.avif); }
+  :root[data-theme=light] .desktop-scene { --scene: url(/strasbourg/atelier-jour-sm.webp); --avif: url(/strasbourg/atelier-jour-sm.avif); }
+  .dawn { --scene: url(/strasbourg/aube-sm.webp); --avif: url(/strasbourg/aube-sm.avif); }
+  :root[data-theme=light] .dawn { --scene: url(/strasbourg/jour-sm.webp); --avif: url(/strasbourg/jour-sm.avif); }
 }
 @media (max-width: 1200px) {
-  .quay-scene { background-image: url(/strasbourg/quai-sm.webp); }
-  :root[data-theme=light] .quay-scene { background-image: url(/strasbourg/quai-jour-sm.webp); }
+  .quay-scene { --scene: url(/strasbourg/quai-sm.webp); --avif: url(/strasbourg/quai-sm.avif); }
+  :root[data-theme=light] .quay-scene { --scene: url(/strasbourg/quai-jour-sm.webp); --avif: url(/strasbourg/quai-jour-sm.avif); }
 }
 @media (max-width: 760px) {
   .hero:has(.return-nav) { z-index: 4; }
@@ -109,6 +120,7 @@
     background: var(--paper); border-bottom: 1px solid var(--rule); z-index: 5; text-shadow: none;
   }
   .masthead nav { gap: clamp(.42rem,2.75vw,1.3rem); }
+  .masthead:lang(en) nav { font-size: clamp(.78rem, 3.55vw, 1rem); }
   .masthead .brand svg { width: clamp(2rem,10vw,3rem); }
   :is(section, article, footer)[id] { scroll-margin-top: 52px; }
   #introduction { scroll-margin-top: 0; }
@@ -145,10 +157,16 @@
 }
 @media (max-width: 365px) {
   .masthead nav { font-size: .78rem; }
-  .masthead .brand svg { width: 1.65rem; }
+  .masthead .brand svg { width: 1.875rem; }
+  .masthead nav { gap: .4rem; }
   .study-nav { font-size: .82rem; gap: .45rem; }
   .study-nav a, .study-nav button { gap: .25rem; }
   .intro-links a:first-child { padding-inline: .85em; }
+}
+@media (max-width: 340px) {
+  .masthead { left: 3%; right: 1%; }
+  .masthead.return-nav { padding-inline: 3% 1%; }
+  .masthead:lang(en) nav { font-size: .75rem; gap: .32rem; }
 }
 :root[data-lazy] :is(.quay, .workshop, #contact):not([data-loaded]) :is(.quay-scene,.desktop-scene,.dawn,.ripples) { background-image: none; }
 .study .display, .lost .display, [lang=en] .display { font-family: var(--pixel); font-weight: 500; letter-spacing: -.045em; }

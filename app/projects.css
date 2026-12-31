@@ -9,9 +9,9 @@
 }
 .desktop-scene {
   position: absolute; width: 100%; aspect-ratio: 1100 / 688; container-type: inline-size;
-  background: url(/strasbourg/atelier.webp) center / cover;
+  --scene: url(/strasbourg/atelier.webp); --avif: url(/strasbourg/atelier.avif); background: var(--scene) center / cover;
 }
-:root[data-theme="light"] .desktop-scene { background-image: url(/strasbourg/atelier-jour.webp); }
+:root[data-theme="light"] .desktop-scene { --scene: url(/strasbourg/atelier-jour.webp); --avif: url(/strasbourg/atelier-jour.avif); }
 .desk-cat { position: absolute; width: 7%; left: 90%; bottom: 30%; }
 .monitor {
   position: absolute; left: 37%; top: 36.2%; transform: rotate(1.7deg);
@@ -42,7 +42,7 @@
 .copy .line-link { margin: 0 26px 0 0; }
 .note { font-size: 14px; color: var(--muted); margin-top: 13px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 
-.panel { background: #f5f7fb; color: #142838; border: 6px solid #334956; border-radius: 10px; font: 15px "Outfit Variable",sans-serif; overflow: hidden; box-shadow: 0 20px 50px #00121e2b; }
+.panel { background: #f5f7fb; color: #142838; border: 6px solid #334956; border-radius: 10px; font: 15px var(--outfit),sans-serif; overflow: hidden; box-shadow: 0 20px 50px #00121e2b; }
 .bar { display: flex; align-items: center; gap: 13px; padding: 16px 21px; color: #d4dfef; background: #142938; }
 .bar b { color: white; font-size: 18px; margin-right: auto; }
 .logo { background: #51e2c6; width: 17px; height: 17px; box-shadow: inset 6px -6px #239d9c; }

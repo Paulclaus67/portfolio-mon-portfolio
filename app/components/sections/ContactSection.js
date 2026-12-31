@@ -1,10 +1,14 @@
 "use client";
 
+import dynamic from "next/dynamic";
+import { useState } from "react";
 import CopyAction from "../CopyAction";
 import { Bicycle } from "../PixelArt";
-import { ArrowUp, Pause, Play } from "lucide-react";
+import { ArrowUp, Mail, Pause, Play } from "lucide-react";
 import { email, linkedin, github } from "../../data";
 import { CvLink, LinkLine } from "../Links";
+
+const ContactForm = dynamic(() => import("../ContactForm"), { ssr: false });
 
 function toggleMotion() {
   const root = document.documentElement;
@@ -12,7 +16,8 @@ function toggleMotion() {
   try { localStorage.setItem("still", root.dataset.still); } catch {}
 }
 
-export default function ContactSection({ en }) {
+export default function ContactSection({ en, contactEnabled }) {
+  const [dialog, setDialog] = useState(null);
   return (
     <footer id="contact">
       <div className="dawn" aria-hidden="true" data-light="sunrise">
@@ -28,7 +33,18 @@ export default function ContactSection({ en }) {
         <Bicycle />
       </div>
       <h2 className="display">Contact</h2>
-      <LinkLine className="email" href={"mailto:" + email}>{email}</LinkLine>
+      <a className="line-link email" href={"mailto:" + email} aria-haspopup="dialog"
+        onFocus={() => import("../ContactForm")}
+        onPointerEnter={() => import("../ContactForm")}
+        aria-label={email + (en ? " · Contact form" : " · Formulaire de contact")}
+        onClick={event => {
+          if (event.ctrlKey || event.shiftKey || event.altKey || event.metaKey) return;
+          event.preventDefault();
+          setDialog(true);
+        }}>
+        {email}<Mail aria-hidden="true" />
+      </a>
+      {dialog !== null && <ContactForm en={en} open={dialog} enabled={contactEnabled} onClose={() => setDialog(false)} />}
       <div className="social">
         <CopyAction en={en} value={email} />
         <LinkLine href={linkedin}>LinkedIn</LinkLine>

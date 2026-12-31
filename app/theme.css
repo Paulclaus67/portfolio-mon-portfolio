@@ -7,7 +7,7 @@
   --rule: #356174;
   --panel: #0a303f;
   --sky: #001e2b;
-  --scene: url(/strasbourg/hero.webp);
+  --scene: url(/strasbourg/hero.webp); --avif: url(/strasbourg/hero.avif);
 }
 :root[data-theme="light"] {
   color-scheme: light;
@@ -18,11 +18,11 @@
   --rule: #a4b2ac;
   --panel: #f0e9d8;
   --sky: #b7e7fa;
-  --scene: url(/strasbourg/jour.webp);
+  --scene: url(/strasbourg/jour.webp); --avif: url(/strasbourg/jour.avif);
 }
 @media (max-width: 500px), (orientation: portrait) {
-  :root { --scene: url(/strasbourg/mobile.webp); }
-  :root[data-theme="light"] { --scene: url(/strasbourg/jour-mobile.webp); }
+  :root { --scene: url(/strasbourg/mobile.webp); --avif: url(/strasbourg/mobile.avif); }
+  :root[data-theme="light"] { --scene: url(/strasbourg/jour-mobile.webp); --avif: url(/strasbourg/jour-mobile.avif); }
 }
 :root[data-theme="light"] .stars,
 :root[data-theme="light"] .lit-windows,
@@ -31,6 +31,6 @@
 :root[data-still="true"] .credits .stop,
 :root:not([data-still="true"]) .credits .play { display: none; }
 @media (max-width: 500px) {
-  :root { --scene: url(/strasbourg/mobile-sm.webp); }
-  :root[data-theme="light"] { --scene: url(/strasbourg/jour-mobile-sm.webp); }
+  :root { --scene: url(/strasbourg/mobile-sm.webp); --avif: url(/strasbourg/mobile-sm.avif); }
+  :root[data-theme="light"] { --scene: url(/strasbourg/jour-mobile-sm.webp); --avif: url(/strasbourg/jour-mobile-sm.avif); }
 }

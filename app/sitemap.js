@@ -1,9 +1,11 @@
 import { siteUrl, projects } from "./data";
-import { casePath } from "./content";
+import { alternatesFor } from "./content";
 
 export default function sitemap() {
-  return [false, true].flatMap(en => [
-    { url: siteUrl + (en ? "/en" : "/"), priority: 1 },
-    ...projects.map(({ key }) => ({ url: siteUrl + casePath(key, en), priority: 0.8 })),
-  ]);
+  return [null, ...projects.map(project => project.key)].flatMap(key => {
+    const languages = Object.fromEntries(
+      Object.entries(alternatesFor(key)).map(([lang, path]) => [lang, siteUrl + path])
+    );
+    return [languages.fr, languages.en].map(url => ({ url, alternates: { languages } }));
+  });
 }

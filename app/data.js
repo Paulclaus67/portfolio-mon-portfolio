@@ -2,7 +2,7 @@ export const siteUrl = new URL(
   process.env.NEXT_PUBLIC_SITE_URL || "https://portfolio-mon-portfolio.vercel.app"
 ).origin;
 export const title = "Paul Claus — Consultant .NET et développeur C# à Strasbourg";
-export const description = "Je développe des applications métier chez Actimage pour Euro Information. Découvrez mon parcours, mes projets et une démonstration interactive de gestion d’incidents.";
+export const description = "Paul Claus, développeur C# et consultant .NET à Strasbourg, en Alsace. Parcours chez Actimage, projets ASP.NET Core et démonstration de gestion d’incidents.";
 export const email = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "paul.claus@viacesi.fr";
 export const linkedin = "https://www.linkedin.com/in/paul-claus/";
 export const github = "https://github.com/Paulclaus67";

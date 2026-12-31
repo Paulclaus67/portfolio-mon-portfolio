@@ -2,16 +2,14 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
-export const runtime = "nodejs";
-export const alt = "Paul Claus, développeur .NET à Strasbourg";
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+export const dynamic = "force-static";
+const size = { width: 1200, height: 630 };
 
-export default async function OpenGraphImage() {
+export async function GET() {
   const [picture, typeface, subtitle] = await Promise.all([
     readFile(join(process.cwd(), "app/partage.jpg")),
     readFile(join(process.cwd(), "app/Quais.otf")),
-    readFile(join(process.cwd(), "node_modules/next/dist/compiled/@vercel/og/noto-sans-v27-latin-regular.ttf")),
+    readFile(join(process.cwd(), "node_modules/next/dist/compiled/@vercel/og/Geist-Regular.ttf")),
   ]);
 
   return new ImageResponse(
@@ -23,8 +21,8 @@ export default async function OpenGraphImage() {
       backgroundSize: "cover", backgroundPosition: "center",
     }}>
       <span>Paul Claus</span>
-      <span style={{ fontFamily: "Noto", fontSize: 33, color: "#ffce75" }}>Consultant .NET · Strasbourg</span>
+      <span style={{ fontFamily: "Geist", fontSize: 33, color: "#ffce75" }}>Consultant .NET · Strasbourg</span>
     </div>,
-    { ...size, fonts: [{ name: "Quais", data: typeface, weight: 400 }, {name: "Noto", data: subtitle, weight: 400 }] }
+    { ...size, fonts: [{ name: "Quais", data: typeface, weight: 400 }, {name: "Geist", data: subtitle, weight: 400 }] }
   );
 }

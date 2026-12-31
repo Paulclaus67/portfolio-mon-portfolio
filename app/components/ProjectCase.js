@@ -1,3 +1,5 @@
+import StructuredData from "./StructuredData";
+import LanguageLink from "./LanguageLink";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { projectList, casePath } from "../content";
@@ -48,9 +50,10 @@ export default function ProjectCase({ project, en }) {
   const home = (en ? "/en#" : "/#") + key;
   return (
     <main className="study" lang={en ? "en" : "fr"}>
+      <StructuredData en={en} project={project} />
       <header className="wrap study-nav">
         <a href={home}><ArrowLeft size={18} /> Paul Claus</a>
-        <a href={casePath(key, !en)} hrefLang={en ? "fr" : "en"}>{en ? "FR" : "EN"}</a>
+        <LanguageLink en={en} href={casePath(key, !en)} />
         <CopyAction en={en} />
       </header>
       <div className="workshop">

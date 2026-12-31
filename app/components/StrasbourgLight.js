@@ -20,34 +20,44 @@ export default function StrasbourgLight() {
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const scenes = Array.from(document.querySelectorAll("[data-light]"));
     let frame = 0;
+    let bounds;
+
+    function measure() {
+      const offset = window.scrollY;
+      bounds = scenes.map(scene => {
+        const rect = scene.getBoundingClientRect();
+        return { top: rect.top + offset, height: rect.height };
+      });
+    }
 
     function paint() {
       frame = 0;
       const height = document.documentElement.clientHeight;
-      const remaining = root.scrollHeight - height - window.scrollY;
-      // Measure before writing styles to avoid repeated layouts while scrolling.
-      const bounds = scenes.map(scene => scene.getBoundingClientRect());
+      const scroll = window.scrollY;
+      const remaining = root.scrollHeight - height - scroll;
+      if (!bounds) measure();
       scenes.forEach((scene, i) => {
         const rect = bounds[i];
+        const top = rect.top - scroll;
         const travel = Math.max(1, Math.min(height, rect.height));
         let light;
         switch (scene.dataset.light) {
           case "sunset":
-            light = 1 - ease(-rect.top / (Math.max(1, rect.height) * .76));
+            light = 1 - ease(-top / (Math.max(1, rect.height) * .76));
             break;
           case "blue-hour":
-            light = ease((height - rect.top) / (height * .65));
+            light = ease((height - top) / (height * .65));
             break;
           case "sunrise": {
             // Light the sky first. Wait until the horizon (73%) is actually
             // visible before raising the sun, even with mobile footer credits.
             light = 1 - ease((remaining - travel * .06) / (travel * .91));
-            const horizon = remaining + height - rect.top - rect.height * .73;
+            const horizon = remaining + height - top - rect.height * .73;
             setLevel(scene, "--rise", 1 - ease(remaining / Math.max(1, horizon)));
             break;
           }
           default:
-            light = ease((height - rect.top - travel * .15) / (height * .52 + travel * .35));
+            light = ease((height - top - travel * .15) / (height * .52 + travel * .35));
         }
         setLevel(scene, "--light", light);
       });
@@ -57,15 +67,19 @@ export default function StrasbourgLight() {
       if (!frame) frame = requestAnimationFrame(paint);
     }
 
-    const layout = new ResizeObserver(requestPaint);
+    function refresh() {
+      bounds = null;
+      requestPaint();
+    }
+    const layout = new ResizeObserver(refresh);
     function sync() {
       const enabled = root.dataset.theme === "dark" && root.dataset.still !== "true" && !reduced.matches;
       if (enabled) {
         window.addEventListener("scroll", requestPaint, { passive: true });
-        window.addEventListener("resize", requestPaint);
-        window.addEventListener("pageshow", requestPaint);
+        window.addEventListener("resize", refresh);
+        window.addEventListener("pageshow", refresh);
         layout.observe(document.body);
-        requestPaint();
+        refresh();
       } else {
         stop();
         scenes.forEach(scene => {
@@ -76,8 +90,8 @@ export default function StrasbourgLight() {
     }
     function stop() {
       window.removeEventListener("scroll", requestPaint);
-      window.removeEventListener("resize", requestPaint);
-      window.removeEventListener("pageshow", requestPaint);
+      window.removeEventListener("resize", refresh);
+      window.removeEventListener("pageshow", refresh);
       layout.disconnect();
       cancelAnimationFrame(frame);
       frame = 0;

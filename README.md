@@ -13,6 +13,15 @@ npm run dev
 
 Ouvrir [localhost:3000](http://localhost:3000). Aucune clé d’API n’est nécessaire. Le domaine Vercel sert par défaut pour les liens de partage et le référencement. Pour changer de domaine, définir `NEXT_PUBLIC_SITE_URL` avec son URL publique avant de compiler. `NEXT_PUBLIC_CONTACT_EMAIL` permet de renseigner une adresse de contact vérifiée. En son absence, le portfolio conserve l’adresse CESI.
 
+## Préparation de la mise en ligne
+
+Copier `.env.example` dans `.env.local` pour les essais. Sur Vercel, renseigner les variables dans les paramètres du projet pour l’environnement Production, puis redéployer. Les pages qui activent le formulaire sont générées pendant la compilation.
+
+1. Vérifier l’adresse publique et les deux CV. La variable `NEXT_PUBLIC_CONTACT_EMAIL` change l’adresse affichée et les liens de messagerie. Les PDF et leur aperçu restent indépendants et accessibles publiquement. Les PDF portent un en-tête `noindex`.
+2. Pour l’envoi direct, créer un formulaire chez [Formspree](https://formspree.io/), vérifier la boîte de réception et conserver la protection antispam. Définir `FORMSPREE_FORM_ID` avec la partie située après `/f/` dans l’URL fournie. Sans identifiant, le visiteur prépare un brouillon dans sa messagerie.
+3. Cliquer sur l’adresse en bas de page et faire un essai après publication. Vérifier la réception, les indésirables et l’adresse de réponse. Le serveur valide les champs et limite les envois à cinq en dix minutes par IP et par instance Vercel. Formspree reçoit le nom, l’adresse et le message. Vérifier les réglages de conservation dans ce service.
+4. Vérifier la propriété du site dans [Google Search Console](https://search.google.com/search-console). Pour la méthode par balise HTML, renseigner uniquement sa valeur `content` dans `GOOGLE_SITE_VERIFICATION` avant la compilation. Soumettre `/sitemap.xml` sur le domaine public.
+
 ## Contenu
 
 - `app/data.js` regroupe les expériences, projets et coordonnées.
@@ -29,7 +38,9 @@ Ouvrir [localhost:3000](http://localhost:3000). Aucune clé d’API n’est néc
 
 ## Vérification
 
-Exécuter `npm run lint` et `npm run build`. Sous Bash, `bash test-quality.sh` vérifie également la présence des médias avant ces étapes. Utiliser `npm start` pour prévisualiser le build.
+Exécuter `npm test`, `npm run lint`, `npm run build` puis `npm run check:seo`. Les tests du formulaire utilisent un service simulé. Le contrôle SEO vérifie le HTML des huit pages et les liens entre les deux langues. Sous Bash, `bash test-quality.sh` vérifie également la présence des médias avant ces étapes. Utiliser `npm start` pour prévisualiser le build.
+
+Les panoramas du dossier `public/strasbourg/` sont servis en AVIF avec repli WebP. Lors d’un remplacement, garder les mêmes dimensions dans les deux formats et vérifier les variantes mobiles et jour. Le monogramme de la navigation est repris dans `app/icon.svg`, `app/favicon.ico` et `app/apple-icon.png`.
 
 Avant publication, vérifier les ancres, la navigation mobile, les fiches du parcours, les trois projets et leurs raccourcis et les liens de contact au clavier et au toucher. Dans la démo, attribuer le ticket, changer sa priorité, le prendre en charge, le résoudre, puis le rouvrir et consulter son historique.
 

@@ -1,0 +1,24 @@
+.dialog { text-align: left; line-height: 1.45; overflow-wrap: anywhere; }
+.form { display: grid; gap: .95rem; }
+.form input:not([hidden]), .form textarea {
+  display: block;
+  width: 100%;
+  margin-top: .3rem;
+  padding: .65rem .8rem;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  resize: vertical;
+  scroll-margin-top: 5rem;
+}
+.form small { color: var(--muted); }
+.form [aria-invalid=true] { border-color: var(--gold); }
+.form [role=alert] { color: var(--gold); font-size: .95rem; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.25rem; }
+.form button:disabled { cursor: progress; }
+@media (max-height: 660px) {
+  .form { gap: .6rem; }
+  .form textarea { height: 6rem; }
+}

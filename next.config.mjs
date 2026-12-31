@@ -5,11 +5,9 @@ const nextConfig = {
   reactStrictMode: true,
   devIndicators: false,
 
-  // Cette base est en JS, et l'environnement peut bloquer le process de type-check.
-  // On désactive donc le type-check au build (sans impact runtime).
-  typescript: {
-    ignoreBuildErrors: true,
-  },
+  // Les deux langues ont chacune un document racine et partagent la page 404.
+  experimental: { globalNotFound: true },
+  poweredByHeader: false,
   
   // Optimisation des images
   images: {
@@ -24,6 +22,8 @@ const nextConfig = {
       {
         source: '/:path*',
         headers: [
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
           {
             key: 'X-DNS-Prefetch-Control',
             value: 'on'
@@ -40,16 +40,24 @@ const nextConfig = {
             key: 'X-Frame-Options',
             value: 'SAMEORIGIN'
           },
-          {
-            key: 'X-XSS-Protection',
-            value: '1; mode=block'
-          },
         ],
+      },
+      {
+        source: '/:folder(strasbourg|captures)/:file*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }],
+      },
+      {
+        source: '/:file(Paul_Claus_CV|Paul_Claus_CV_ATS).pdf',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
       },
     ];
   },
   
-  // Redirection et rewrites
+  // Les anciennes cartes Twitter et Open Graph partagent la même illustration.
+  async rewrites() {
+    return [{ source: '/twitter-image', destination: '/opengraph-image' }];
+  },
+
   async redirects() {
     return [
       {

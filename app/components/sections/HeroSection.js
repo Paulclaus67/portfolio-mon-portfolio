@@ -5,6 +5,7 @@ import { CvLink, LinkLine } from "../Links";
 export default function HeroSection({ en }) {
   return (
     <section id="introduction" className="hero" aria-labelledby="name">
+      <link rel="preload" as="image" href="/strasbourg/nuages.svg" fetchPriority="high" />
       <div aria-hidden="true" className="panorama" data-light="sunset">
         <div className="sky-frame">
           <div className="sky"><span className="clouds" /></div>

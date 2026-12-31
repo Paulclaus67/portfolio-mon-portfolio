@@ -1,4 +1,3 @@
-:root { --pixel: "Pixelify Sans Variable", monospace; }
 .intro h1, .display {
   font: 400 clamp(4.5rem, 7.7vw, 12.5rem)/1.08 var(--quais), Georgia, serif;
   font-synthesis: none;

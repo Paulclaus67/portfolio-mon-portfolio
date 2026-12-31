@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { Moon, Sun } from "lucide-react";
+import LanguageLink from "./LanguageLink";
 
 function toggleTheme() {
   const root = document.documentElement;
@@ -22,33 +23,46 @@ export default function MainNav({ en }) {
         entry.target.setAttribute("data-loaded", "");
         observer.unobserve(entry.target);
       }
-    }, { rootMargin: "650px 0px" });
-    document.querySelectorAll(".quay, .workshop, #contact").forEach(el => observer.observe(el));
+    }, { rootMargin: "400px 0px" });
+    document.querySelectorAll(".quay, .workshop, #contact, .covered-bridges").forEach(el => observer.observe(el));
     return () => observer.disconnect();
   }, []);
   useEffect(() => {
+    const mobile = matchMedia("(max-width: 760px)");
     let last = scrollY;
     function scroll() {
       if (scrollY > 130 && Math.abs(scrollY - last) < 12) return;
       header.current.classList.toggle("return-nav", scrollY > 130 && scrollY < last);
       last = scrollY;
     }
-    window.addEventListener("scroll", scroll, { passive: true });
-    return () => window.removeEventListener("scroll", scroll);
+    function sync() {
+      last = scrollY;
+      if (mobile.matches) window.addEventListener("scroll", scroll, { passive: true });
+      else {
+        window.removeEventListener("scroll", scroll);
+        header.current.classList.remove("return-nav");
+      }
+    }
+    sync();
+    mobile.addEventListener("change", sync);
+    return () => {
+      mobile.removeEventListener("change", sync);
+      window.removeEventListener("scroll", scroll);
+    };
   }, []);
   return (
     <header ref={header} className="masthead">
       <a className="brand" href="#introduction" aria-label="Paul Claus">
-        <svg viewBox="0 0 52 24" fill="currentColor" shapeRendering="crispEdges" aria-hidden="true">
-          <path d="M0 10h52v2H0zm0 3h52v4h-3v-1h-3v1h-2v2h-1v3h-3v-3h-1v-1h-2v-1h-2v1h-2v1h-1v3h-3v-3h-1v-2h-4v2h-1v3h-3v-3h-1v-1h-2v-1h-2v1h-2v1h-1v3H9v-3H8v-2H6v-1H3v1H0z"/>
-          {[3, 25, 47].map(x => <path key={x} transform={"translate(" + x + " 0)"} d="M0 0h2v2h1v4H2v4H0V6h-1V2h1zM0 11h2v3H0z"/>)}
+        <svg viewBox="0 0 32 26" shapeRendering="crispEdges" aria-hidden="true">
+          <path fill="var(--gold)" d="M21 0h1v3h1v3h1v2h1v2h-7V8h1V6h1V3h1zM26 7h1v1h1v2h-2zM6 3h1v2h2v1H7v2H6V6H4V5h2z" />
+          <path fill="currentColor" fillRule="evenodd" d="M1 10h11v2h2v7h-2v2H5v4H1zm4 3v5h5v-5zM19 10h10v2h2v3h-4v-2h-6v9h6v-2h4v3h-2v2H19v-2h-2V12h2z" />
         </svg>
       </a>
       <nav aria-label={en ? "Main navigation" : "Navigation principale"}>
         <a href="#experience">{en ? "Experience" : "Parcours"}</a>
         <a href="#projets">{en ? "Projects" : "Projets"}</a>
         <a href="#contact">Contact</a>
-        <a href={en ? "/" : "/en"} hrefLang={en ? "fr" : "en"} aria-label={en ? "FR · Français" : "EN · English"}>{en ? "FR" : "EN"}</a>
+        <LanguageLink en={en} href={en ? "/" : "/en"} />
       </nav>
       <button className="icon-btn theme-switch" onClick={toggleTheme}>
         <span className="to-day"><Sun /><span className="sr-only">{en ? "Day mode" : "Passer en mode jour"}</span></span>

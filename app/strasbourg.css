@@ -197,3 +197,16 @@
                 radial-gradient(ellipse 36% 12% at 52% 97%, #ff805533, transparent);
   }
 }
+
+/* Skip paints while the opening view is off screen. Keep the same box for anchor navigation. */
+.panorama, .covered-bridges { content-visibility: auto; }
+.covered-bridges { width: 100%; aspect-ratio: 800 / 128; min-height: 8.48rem; }
+:root[data-lazy] .covered-bridges:not([data-loaded]) .towers { background-image: none; }
+:root[data-lazy] #contact:not([data-loaded]) .sky-frame { display: none; }
+
+/* Fall back to the original WebP on browsers without AVIF or typed image-set. */
+@supports (background-image: image-set(url("a.avif") type("image/avif"))) {
+  .panorama, .dawn, .quay-scene, .desktop-scene {
+    background-image: image-set(var(--avif) type("image/avif"), var(--scene) type("image/webp"));
+  }
+}

@@ -34,15 +34,37 @@ export function casePath(key, en) {
   return (en ? "/en/projects/" : "/projets/") + key;
 }
 
+const caseDescriptions = {
+  incidentflow: [
+    "IncidentFlow, gestion de tickets en C# et ASP.NET Core. Démonstration interactive, règles de priorité et architecture SQL par Paul Claus à Strasbourg.",
+    "Explore IncidentFlow, Paul Claus’s C# and ASP.NET Core ticketing project. Try the interactive demo and see how priorities, deadlines and SQL storage fit together.",
+  ],
+  fitforge: [
+    "FitForge, carnet de musculation développé par Paul Claus avec React et TypeScript. Planning, reprise de séance et suivi des durées sur mobile.",
+    "FitForge is a React and TypeScript workout log by Paul Claus. Explore mobile screens, session recovery and workout duration charts.",
+  ],
+  servance: [
+    "Site WordPress de la Maison de Servance dans les Vosges saônoises. Paul Claus présente la galerie et le calendrier géré directement par le propriétaire.",
+    "A WordPress project for Maison de Servance, a French holiday home. See the photo gallery and the availability calendar managed by the owner.",
+  ],
+};
+
+export function alternatesFor(key) {
+  const fr = key ? casePath(key, false) : "/";
+  const en = key ? casePath(key, true) : "/en";
+  return { fr, en, "x-default": fr };
+}
+
 export function pageMeta(en, project) {
-  const path = lang => project ? casePath(project.key, lang) : lang ? "/en" : "/";
+  const languages = alternatesFor(project?.key);
+  const path = en ? languages.en : languages.fr;
   const heading = project ? project.name + " · Paul Claus" : en ? "Paul Claus — .NET consultant and C# developer in Strasbourg" : title;
-  const summary = project?.summary || (en ? "I build business applications at Actimage for Euro Information. Explore my experience, projects and interactive ticket demo." : description);
+  const summary = project ? caseDescriptions[project.key][en ? 1 : 0] : en ? "Paul Claus, C# developer and .NET consultant based in Strasbourg, France. Discover my work at Actimage, ASP.NET Core projects and interactive ticket demo." : description;
   const images = [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Paul Claus · .NET · Strasbourg" }];
   return {
     title: heading, description: summary,
-    alternates: { canonical: path(en), languages: { fr: path(false), en: path(true) } },
-    openGraph: { images, title: heading, description: summary, url: path(en), locale: en ? "en_GB" : "fr_FR", type: "website" },
+    alternates: { canonical: path, languages },
+    openGraph: { images, title: heading, description: summary, url: path, siteName: "Paul Claus", alternateLocale: en ? "fr_FR" : "en_GB", locale: en ? "en_GB" : "fr_FR", type: "website" },
     twitter: { images, card: "summary_large_image", title: heading, description: summary },
   };
 }

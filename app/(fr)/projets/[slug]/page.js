@@ -1,5 +1,5 @@
-import ProjectCase, { getProject } from "../../components/ProjectCase";
-import { projectList, pageMeta } from "../../content";
+import ProjectCase, { getProject } from "../../../components/ProjectCase";
+import { projectList, pageMeta } from "../../../content";
 
 export function generateStaticParams() {
   return projectList(false).map(({key}) => ({ slug: key }));
