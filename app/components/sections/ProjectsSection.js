@@ -8,6 +8,7 @@ import Modal from "../Modal";
 import IncidentDemo, { TicketPreview, useTicket } from "../IncidentDemo";
 import FitGallery from "../FitGallery";
 import { DeskCat } from "../PixelArt";
+import PixelCheckPreview from "../PixelCheckPreview";
 import SitePreview from "../SitePreview";
 
 export default function ProjectsSection({ en }) {
@@ -44,7 +45,7 @@ export default function ProjectsSection({ en }) {
                 <h3 id={key + "-title"}>{name}</h3>
                 <p>{summary}</p>
                 {key === "incidentflow" && <p>{en ? "I built a C# API to assign incidents and track deadlines. Try resolving the logistics team’s ticket." : "J’ai construit une API en C# pour attribuer les tickets et suivre leurs échéances. Essaie de résoudre celui de la logistique."}</p>}
-                {key === "servance" && <p>{detail}</p>}
+                {(key === "servance" || key === "pixelcheck") && <p>{detail}</p>}
                 <p className="tech">{stack}</p>
                 {key === "incidentflow" && (
                   <button className="line-link" aria-haspopup="dialog" onClick={() => setActive(project)}>
@@ -57,6 +58,7 @@ export default function ProjectsSection({ en }) {
                 </a>
                 {url && <LinkLine href={url}>{link}</LinkLine>}
               </div>
+              {key === "pixelcheck" && <PixelCheckPreview en={en} />}
               {key === "incidentflow" && <TicketPreview ticket={ticket} />}
               {key === "fitforge" && <FitGallery en={en} />}
               {key === "servance" && <SitePreview en={en} capture={capture} />}

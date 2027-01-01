@@ -27,10 +27,11 @@ Copier `.env.example` dans `.env.local` pour les essais. Sur Vercel, renseigner 
 - `app/data.js` regroupe les expériences, projets et coordonnées.
 - `app/components/sections/` contient les sections de la page. Le CV se trouve dans `public/Paul_Claus_CV.pdf`. Sa version texte est dans `public/Paul_Claus_CV_ATS.pdf`. Mettre à jour aussi `public/captures/cv.webp` pour le lecteur mobile.
 - `app/content.js` contient la version anglaise et les métadonnées des pages. Les projets sont accessibles sous `/projets/[slug]` et `/en/projects/[slug]`.
+- `app/components/PixelCheckPreview.js` affiche les captures de PixelCheck, avec l’accueil public et la mission sur playwright.dev réalisée en local. Les deux fichiers PNG sont dans `public/captures/`.
 - `app/components/IncidentDemo.js` simule le traitement d’un ticket fictif. La démonstration tourne dans le navigateur et se réinitialise au rechargement de la page.
 - `app/components/MissionExample.js` présente les missions à l’aide de schémas simplifiés et d’exemples fictifs sans données internes.
 - `app/components/WorkoutExample.js` compare les durées de cinq séances fictives pour illustrer le suivi de progression dans FitForge.
-- `public/strasbourg/` contient les décors WebP. Les captures originales de FitForge et de la Maison de Servance se trouvent dans `public/captures/`. `app/projects.css` définit le bureau illustré et la présentation des trois projets. La fiche FitForge donne accès à l’original et au graphique interactif. La capture du gîte peut être agrandie. L’aperçu pour les réseaux sociaux utilise une copie JPEG du panorama dans `app/partage.jpg`.
+- `public/strasbourg/` contient les décors WebP. Les captures originales de FitForge et de la Maison de Servance se trouvent dans `public/captures/`. `app/projects.css` définit le bureau illustré et la présentation des quatre projets. La fiche FitForge donne accès à l’original et au graphique interactif. La capture du gîte peut être agrandie. L’aperçu pour les réseaux sociaux utilise une copie JPEG du panorama dans `app/partage.jpg`.
 - `app/Quais.otf` contient uniquement les caractères utilisés par le nom et les titres actuels. Outfit et Pixelify Sans sont distribuées localement via Fontsource.
 - `app/theme.css` définit les deux palettes et les panoramas pour chaque orientation. La promenade du soir est le thème par défaut. Les préférences de thème et d’animation sont mémorisées localement.
 - `app/components/StrasbourgLight.js` synchronise les lumières du quai, de l’atelier, des Ponts Couverts et du ciel avec la position de défilement. Les masques SVG de `public/strasbourg/` suivent les silhouettes des panoramas. Si un décor change, vérifier son alignement dans `app/strasbourg.css` sur PC et mobile.
@@ -38,11 +39,11 @@ Copier `.env.example` dans `.env.local` pour les essais. Sur Vercel, renseigner 
 
 ## Vérification
 
-Exécuter `npm test`, `npm run lint`, `npm run build` puis `npm run check:seo`. Les tests du formulaire utilisent un service simulé. Le contrôle SEO vérifie le HTML des huit pages et les liens entre les deux langues. Sous Bash, `bash test-quality.sh` vérifie également la présence des médias avant ces étapes. Utiliser `npm start` pour prévisualiser le build.
+Exécuter `npm test`, `npm run lint`, `npm run build` puis `npm run check:seo`. Les tests du formulaire utilisent un service simulé. Le contrôle SEO vérifie le HTML des dix pages et les liens entre les deux langues. Sous Bash, `bash test-quality.sh` vérifie également la présence des médias avant ces étapes. Utiliser `npm start` pour prévisualiser le build.
 
 Les panoramas du dossier `public/strasbourg/` sont servis en AVIF avec repli WebP. Lors d’un remplacement, garder les mêmes dimensions dans les deux formats et vérifier les variantes mobiles et jour. Le monogramme de la navigation est repris dans `app/icon.svg`, `app/favicon.ico` et `app/apple-icon.png`.
 
-Avant publication, vérifier les ancres, la navigation mobile, les fiches du parcours, les trois projets et leurs raccourcis et les liens de contact au clavier et au toucher. Dans la démo, attribuer le ticket, changer sa priorité, le prendre en charge, le résoudre, puis le rouvrir et consulter son historique.
+Avant publication, vérifier les ancres, la navigation mobile, les fiches du parcours, les quatre projets et leurs raccourcis et les liens de contact au clavier et au toucher. Dans la démo, attribuer le ticket, changer sa priorité, le prendre en charge, le résoudre, puis le rouvrir et consulter son historique.
 
 ## Licence
 

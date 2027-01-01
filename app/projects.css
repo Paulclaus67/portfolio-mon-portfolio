@@ -17,7 +17,18 @@
   position: absolute; left: 37%; top: 36.2%; transform: rotate(1.7deg);
   color: #293041; font: 600 3.2cqw/1.2 var(--pixel);
 }
-.monitor::after { content: "IncidentFlow"; }
+.monitor::after { content: "PixelCheck"; }
+.workshop:has(.jump-incidentflow:is(:hover, :focus-visible)) .monitor::after { content: "IncidentFlow"; }
+.pixel-shot img { width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid var(--rule); }
+.study-body:has(.pixel-shot) > div p { color: var(--muted); margin: 1em 0; }
+.study-body:has(.pixel-shot) { row-gap: 3rem; align-items: center; }
+@media (max-width: 900px) {
+  .study-body:has(.pixel-shot) { row-gap: 1.6rem; }
+  .study-body .pixel-shot { margin-bottom: 1.4rem; }
+}
+@media (max-width: 540px) {
+  .workshop .project-shortcuts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .15rem 1rem; }
+}
 .workshop:has(.jump-fitforge:is(:hover, :focus-visible)) .monitor::after { content: "FitForge"; color: #106254; }
 .workshop:has(.jump-servance:is(:hover, :focus-visible)) .monitor::after { content: "Servance"; color: #495c35; }
 .workshop:has(.project-shortcuts a:is(:hover, :focus-visible)) .monitor::before {

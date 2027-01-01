@@ -41,6 +41,16 @@ export const experiences = [
 
 export const projects = [
   {
+    key: "pixelcheck",
+    name: "PixelCheck",
+    type: "Projet personnel · Agent IA",
+    summary: "Un bouton peut avoir exactement le même aspect après une mise à jour et ne plus répondre au clic. J’ai créé PixelCheck pour tester ce qu’un visiteur peut vraiment faire sur un site.",
+    detail: "Je donne à l’agent une URL et une mission. À chaque étape, le modèle analyse la capture et les commandes visibles. Playwright exécute l’action choisie et vérifie le résultat dans le navigateur.",
+    stack: "TypeScript · React · Playwright · Workers AI",
+    url: "https://pixelcheck.paulclaus.workers.dev/",
+    link: "Essayer PixelCheck",
+  },
+  {
     key: "incidentflow",
     name: "IncidentFlow",
     type: "Projet personnel",

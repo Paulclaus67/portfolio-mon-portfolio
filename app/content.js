@@ -10,6 +10,12 @@ const jobs = [
 export const englishJobs = experiences.map((job, i) => ({...job, date: jobs[i][0], detail: jobs[i][1]}));
 
 const translations = {
+  pixelcheck: {
+    type: "Personal project · AI agent",
+    summary: "After a release, a button can look exactly the same and stop responding to clicks. I built PixelCheck to test what visitors can actually do on a website.",
+    detail: "I give the agent a URL and a task. At each step, the model reads the screenshot and the available controls. Playwright carries out the selected action and checks the result in the browser.",
+    link: "Try PixelCheck",
+  },
   incidentflow: {
     summary: "A stock export fails just before the truck arrives. Who takes the ticket, and when is it due?",
     detail: "I separated the business rules into C# services to test them independently of the UI. GitHub Actions runs the unit tests on each push.",
@@ -35,6 +41,10 @@ export function casePath(key, en) {
 }
 
 const caseDescriptions = {
+  pixelcheck: [
+    "PixelCheck, l’agent IA de Paul Claus, teste un parcours web à partir d’une URL et d’une consigne. Découvrez les captures et les vérifications avec Playwright.",
+    "PixelCheck is an AI agent built by Paul Claus. See how it uses a vision model and Playwright to test a website from a URL and a plain-language task.",
+  ],
   incidentflow: [
     "IncidentFlow, gestion de tickets en C# et ASP.NET Core. Démonstration interactive, règles de priorité et architecture SQL par Paul Claus à Strasbourg.",
     "Explore IncidentFlow, Paul Claus’s C# and ASP.NET Core ticketing project. Try the interactive demo and see how priorities, deadlines and SQL storage fit together.",
@@ -60,7 +70,9 @@ export function pageMeta(en, project) {
   const path = en ? languages.en : languages.fr;
   const heading = project ? project.name + " · Paul Claus" : en ? "Paul Claus — .NET consultant and C# developer in Strasbourg" : title;
   const summary = project ? caseDescriptions[project.key][en ? 1 : 0] : en ? "Paul Claus, C# developer and .NET consultant based in Strasbourg, France. Discover my work at Actimage, ASP.NET Core projects and interactive ticket demo." : description;
-  const images = [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Paul Claus · .NET · Strasbourg" }];
+  const images = project?.key === "pixelcheck"
+    ? [{ url: "/captures/pixelcheck.png", width: 1280, height: 800, alt: en ? "PixelCheck web testing agent" : "PixelCheck, agent IA de test web" }]
+    : [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Paul Claus · .NET · Strasbourg" }];
   return {
     title: heading, description: summary,
     alternates: { canonical: path, languages },
